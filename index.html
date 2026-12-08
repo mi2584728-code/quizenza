@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quizenza</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Quizenza</h1>
+
+  <section id="quiz-screen">
+    <p class="status">
+      <span id="category"></span> | Question <span id="number"></span> of <span id="total"></span>
+      <span class="score">Score: <span id="score">0</span></span>
+    </p>
+    <p id="question-text"></p>
+    <div id="options"></div>
+    <p id="message"></p>
+    <button id="next">Next</button>
+  </section>
+
+  <section id="result-screen" hidden>
+    <p id="result"></p>
+    <p id="saved"></p>
+    <button id="restart">Restart</button>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
