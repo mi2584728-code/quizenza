@@ -3,6 +3,7 @@
 // categories, questions, options and attempts.
 
 const DB_KEY = "quizenza";
+const byId = id => document.getElementById(id);
 let db = JSON.parse(localStorage.getItem(DB_KEY));
 if (db === null) {
   db = createDatabase();
@@ -63,10 +64,6 @@ const questions = loadQuestions();
 let index = 0;
 let score = 0;
 
-const byId = id => document.getElementById(id);
-const quizScreen = byId("quiz-screen");
-const resultScreen = byId("result-screen");
-
 function showQuestion() {
   const question = questions[index];
   byId("category").textContent = question.category;
@@ -75,18 +72,8 @@ function showQuestion() {
   byId("score").textContent = score;
   byId("question-text").textContent = question.text;
   byId("message").textContent = "";
-  const optionsBox = byId("options");
-  optionsBox.textContent = "";
-  question.options.forEach((optionText, i) => {
-    const label = document.createElement("label");
-    const radio = document.createElement("input");
-    radio.type = "radio";
-    radio.name = "option";
-    radio.value = i;
-    label.appendChild(radio);
-    label.appendChild(document.createTextNode(optionText));
-    optionsBox.appendChild(label);
-  });
+  byId("options").innerHTML = question.options.map((optionText, i) =>
+    `<label><input type="radio" name="option" value="${i}">${optionText}</label>`).join("");
   byId("next").textContent = index === questions.length - 1 ? "Finish" : "Next";
 }
 
@@ -113,8 +100,8 @@ function finishQuiz() {
   const attempt = { id: db.attempts.length + 1, score: score, total: total, taken_at: new Date().toISOString() };
   db.attempts.push(attempt);
   saveDatabase();
-  quizScreen.hidden = true;
-  resultScreen.hidden = false;
+  byId("quiz-screen").hidden = true;
+  byId("result-screen").hidden = false;
   byId("result").textContent = "Your score: " + score + " / " + total;
   byId("saved").textContent = "Saved to attempts: " + score + " / " + total + " at " + new Date(attempt.taken_at).toLocaleString();
 }
@@ -122,8 +109,8 @@ function finishQuiz() {
 function restart() {
   index = 0;
   score = 0;
-  resultScreen.hidden = true;
-  quizScreen.hidden = false;
+  byId("result-screen").hidden = true;
+  byId("quiz-screen").hidden = false;
   showQuestion();
 }
 
