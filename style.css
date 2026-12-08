@@ -1,0 +1,98 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #eef2f7;
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color: #1f2937;
+}
+
+main {
+  width: 100%;
+  max-width: 620px;
+  padding: 28px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 26px;
+  color: #1f3a5f;
+}
+
+.status {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.score {
+  float: right;
+  font-weight: 600;
+  color: #1f3a5f;
+}
+
+#question-text {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+#options label {
+  display: block;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#options label:hover {
+  background: #f1f5f9;
+}
+
+#options input {
+  margin-right: 10px;
+}
+
+#message {
+  min-height: 20px;
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #b91c1c;
+}
+
+button {
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: #1f3a5f;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2c5282;
+}
+
+#result {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+#saved {
+  margin: 0 0 20px;
+  font-size: 13px;
+  color: #64748b;
+}
