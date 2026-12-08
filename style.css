@@ -1,6 +1,10 @@
-* {
-  box-sizing: border-box;
+:root {
+  --teal: #2ee6d6;
+  --orange: #f5a623;
+  --line: rgba(255, 255, 255, .12);
 }
+
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -9,90 +13,62 @@ body {
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: #eef2f7;
-  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  color: #1f2937;
+  background: radial-gradient(circle at 15% 0%, #1d3468, #0b1533 55%);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color: #eaf0ff;
 }
 
 main {
   width: 100%;
-  max-width: 620px;
-  padding: 28px;
-  background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+  max-width: 600px;
+  padding: 26px 28px 30px;
+  background: #101f4a;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(3, 8, 24, .55);
 }
 
-h1 {
-  margin: 0 0 20px;
-  font-size: 26px;
-  color: #1f3a5f;
-}
+header { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+header img { width: 52px; height: 52px; border-radius: 12px; }
+h1 { margin: 0; font-size: 22px; letter-spacing: .5px; }
 
-.status {
-  margin: 0 0 16px;
-  font-size: 14px;
-  color: #64748b;
-}
+.status { margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-size: 13px; color: #8fa3c8; }
+#category { color: var(--teal); font-weight: 600; }
+.score { float: right; color: var(--orange); font-weight: 700; }
 
-.score {
-  float: right;
-  font-weight: 600;
-  color: #1f3a5f;
-}
-
-#question-text {
-  margin: 0 0 16px;
-  font-size: 18px;
-  font-weight: 600;
-}
+#question-text { margin: 0 0 18px; font-size: 19px; font-weight: 600; }
 
 #options label {
   display: block;
-  margin-bottom: 8px;
-  padding: 10px 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-#options label:hover {
-  background: #f1f5f9;
-}
-
-#options input {
-  margin-right: 10px;
-}
-
-#message {
-  min-height: 20px;
-  margin: 0 0 12px;
-  font-size: 14px;
-  color: #b91c1c;
-}
-
-button {
-  padding: 10px 22px;
-  border: 0;
-  border-radius: 8px;
-  background: #1f3a5f;
-  color: #fff;
+  margin-bottom: 10px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
   font-size: 15px;
   cursor: pointer;
 }
 
-button:hover {
-  background: #2c5282;
+#options label:hover { background: rgba(255, 255, 255, .05); }
+#options label:has(input:checked) { border-color: var(--teal); background: rgba(46, 230, 214, .12); }
+#options input {
+  appearance: none; width: 16px; height: 16px; margin: 0 10px 0 0; vertical-align: -3px;
+  border: 2px solid #5f7095; border-radius: 50%;
+}
+#options input:checked { border-color: var(--teal); background: radial-gradient(circle, var(--teal) 40%, transparent 42%); }
+
+#message { min-height: 20px; margin: 0 0 14px; font-size: 13px; color: var(--orange); }
+
+button {
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--teal);
+  color: #07132f;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-#result {
-  margin: 0 0 8px;
-  font-size: 22px;
-  font-weight: 600;
-}
-
-#saved {
-  margin: 0 0 20px;
-  font-size: 13px;
-  color: #64748b;
-}
+button:hover { background: #6ff0e4; }
+#result { margin: 0 0 10px; font-size: 24px; font-weight: 700; }
+#saved { margin: 0 0 22px; font-size: 13px; color: #8fa3c8; }
