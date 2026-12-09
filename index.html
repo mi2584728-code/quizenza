@@ -6,40 +6,74 @@
 <title>Quizenza</title>
 <link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
 <body>
-<main class="card">
-  <header class="head">
-    <img class="mark" src="logo.svg" alt="Quizenza logo">
-    <p class="who">
-      <b>Quizenza</b>
-      <span data-t="sub">Ten questions on Java basics, Swing and SQL.</span>
+<div class="shell">
+  <header class="top">
+    <p class="brand">
+      <img class="mark" src="logo.svg" alt="Quizenza logo">
+      <span class="name"><b>Quizenza</b><small data-t="tag">Practice quizzes</small></span>
     </p>
-    <button id="lang" class="lang">العربية</button>
+    <button id="lang" class="lang" type="button">العربية</button>
   </header>
 
-  <section id="quiz-screen">
-    <div class="meter">
-      <p class="count"><b id="number"></b><span class="of">/ <i id="total"></i></span></p>
-      <p class="chip"><span data-t="score">Score</span> <b id="score">0</b></p>
-    </div>
-    <div class="bar"><i id="bar"></i></div>
-    <p class="topic"><span id="category"></span></p>
-    <p id="question-text"></p>
-    <div id="options"></div>
-    <p id="message"></p>
-    <div class="foot">
-      <button id="next">Next</button>
-    </div>
+  <section id="hero" class="hero">
+    <p class="eyebrow" data-t="eyebrow">Quiz builder</p>
+    <h1 data-t="title">Test what you know, one question at a time.</h1>
+    <p class="lead" data-t="lead">JavaScript practice from the course sheet, on a clock you set yourself.</p>
+    <ul class="facts" id="facts"></ul>
   </section>
 
-  <section id="result-screen" hidden>
-    <p class="done" data-t="done">Round complete</p>
-    <p id="result"></p>
-    <p id="saved"></p>
-    <button id="restart" data-t="restart">Restart</button>
-  </section>
-</main>
+  <main class="stage">
+    <section id="setup-screen" class="panel">
+      <h2 class="panel-title" data-t="setup">Set up your round</h2>
+      <label class="drop" id="drop">
+        <input id="file" type="file" accept="application/pdf,.pdf">
+        <span class="drop-icon" aria-hidden="true">PDF</span>
+        <span class="drop-title" data-t="dropTitle">Drop a PDF here, or click to choose</span>
+        <span class="drop-hint" data-t="dropHint">PDF only. The file stays on your device.</span>
+      </label>
+      <p class="file" id="file-info" hidden></p>
+      <p class="source" id="source">Loading the question bank…</p>
+      <p class="label" data-t="timeLabel">Time limit</p>
+      <div class="times" id="times"></div>
+      <p class="message" id="setup-message"></p>
+      <button id="start" class="go" type="button" data-t="start">Start round</button>
+    </section>
+
+    <section id="quiz-screen" class="panel" hidden>
+      <div class="meter">
+        <p class="count" dir="ltr"><b id="number">1</b><span class="of">/ <i id="total">10</i></span></p>
+        <p class="clock" id="clock" dir="ltr">10:00</p>
+        <p class="chip"><span data-t="score">Score</span> <b id="score">0</b></p>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
+      <p class="topic" id="category"></p>
+      <h2 id="question-text" dir="auto"></h2>
+      <div id="options"></div>
+      <div class="reveal" id="reveal" hidden>
+        <p class="verdict" id="verdict"></p>
+        <p class="why" id="why" dir="auto"></p>
+      </div>
+      <p class="message" id="message"></p>
+      <button id="next" class="go" type="button">Next</button>
+    </section>
+
+    <section id="result-screen" class="panel end" hidden>
+      <p class="eyebrow" data-t="done">Round complete</p>
+      <p class="score-big" id="result"></p>
+      <p class="note" id="note"></p>
+      <p class="saved" id="saved"></p>
+      <button id="restart" class="go" type="button" data-t="restart">New round</button>
+    </section>
+  </main>
+
+  <footer class="base">
+    <p><b>Quizenza</b> <span data-t="foot">A practice site for JavaScript fundamentals.</span></p>
+    <p class="stamp">JavaScript · Practice</p>
+  </footer>
+</div>
 <script src="script.js"></script>
 </body>
 </html>
