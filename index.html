@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,27 +8,36 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <header>
-    <img src="logo.svg" alt="Quizenza logo">
-    <h1>Quizenza</h1>
+<main class="card">
+  <header class="head">
+    <img class="mark" src="logo.svg" alt="Quizenza logo">
+    <p class="who">
+      <b>Quizenza</b>
+      <span data-t="sub">Ten questions on Java basics, Swing and SQL.</span>
+    </p>
+    <button id="lang" class="lang">العربية</button>
   </header>
 
   <section id="quiz-screen">
-    <p class="status">
-      <span id="category"></span> | Question <span id="number"></span> of <span id="total"></span>
-      <span class="score">Score: <span id="score">0</span></span>
-    </p>
+    <div class="meter">
+      <p class="count"><b id="number"></b><span class="of">/ <i id="total"></i></span></p>
+      <p class="chip"><span data-t="score">Score</span> <b id="score">0</b></p>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <p class="topic"><span id="category"></span></p>
     <p id="question-text"></p>
     <div id="options"></div>
     <p id="message"></p>
-    <button id="next">Next</button>
+    <div class="foot">
+      <button id="next">Next</button>
+    </div>
   </section>
 
   <section id="result-screen" hidden>
+    <p class="done" data-t="done">Round complete</p>
     <p id="result"></p>
     <p id="saved"></p>
-    <button id="restart">Restart</button>
+    <button id="restart" data-t="restart">Restart</button>
   </section>
 </main>
 <script src="script.js"></script>
