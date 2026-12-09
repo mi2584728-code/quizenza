@@ -283,87 +283,119 @@ async function loadBank() {
   paintSource();
 }
 
-// A sheet is a header line (SET n, the topic, Qn, the type), then the question,
-// then numbered options with a check mark on the right one. Anything else is ignored.
-const HEADER = /^\s*(?:set|المجموعة)\s*\d{1,2}/i;
-const OPTION_LINE = /^\s*\d{1,2}\s*[).:\-–]\s*/;
+// A sheet gives every question a header (set, topic, number, type), then the question
+// with its code, then numbered options with a check mark on the right one.
+const HEADER = /^(?:set\s*\d{1,2}\s*)+·.*\bq\s*\d+/i;
+const SKIP_TYPE = /write\s*the\s*code/i;
+const FURNITURE = /^(?:eng\.|javascript practice|<\/>|>_|set\s*\d+|set\s*\d+\s*>|\d{1,2}\s*\/\s*\d{1,3}$)/i;
+const ARABIC = /[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff]/;
+const OPTION = /^(\d{1,2})(?:\s+|$)/;
 const CHECK = /[✓✔✅☑√]/;
-const TYPE_WORD = /(?:^|\s)(?:mcq|write|code|اختيار|كتابة)(?=\s|$)/gi;
+const ROW_GAP = 20;
 
 async function readPdf(file) {
   window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDF_LIB + "pdf.worker.min.js";
   const pdf = await window.pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
-  let text = "";
+  const rows = [];
   for (let page = 1; page <= pdf.numPages; page++) {
     const content = await (await pdf.getPage(page)).getTextContent();
-    text += itemsToLines(content.items).join("\n") + "\n";
+    rows.push(...itemsToLines(content.items));
   }
-  return text;
+  return rows;
 }
 
-// Runs on one line share a height, and the runs arrive in reading order.
+// Runs on one line share a height whatever order they arrive in. Touching runs are
+// one word, a gap between them is a space, and the lines come back top to bottom.
 function itemsToLines(items) {
-  const lines = [];
-  let lastY = null;
+  const rows = [];
   for (const item of items) {
-    if (typeof item.str !== "string" || item.str.trim() === "") {
-      continue;
-    }
+    if (typeof item.str !== "string" || item.str.trim() === "") continue;
     const y = Math.round(item.transform[5]);
-    if (lastY === null || Math.abs(y - lastY) > 3) {
-      lines.push(item.str.trim());
-      lastY = y;
-    } else {
-      lines[lines.length - 1] += " " + item.str.trim();
-    }
+    const part = { x: item.transform[4], w: item.width, text: item.str.trim() };
+    const row = rows.find(other => Math.abs(other.y - y) <= 3);
+    if (row === undefined) rows.push({ y: y, parts: [part] });
+    else row.parts.push(part);
   }
-  return lines;
+  rows.sort((a, b) => b.y - a.y);
+  return rows.map(row => {
+    let text = "";
+    let end = 0;
+    for (const part of row.parts.sort((a, b) => a.x - b.x)) {
+      text += text !== "" && part.x - end > 2 ? " " + part.text : part.text;
+      end = part.x + part.w;
+    }
+    return { y: row.y, text: text };
+  });
 }
 
-function parseSheet(text) {
-  const tidy = text.replace(/[٠-٩]/g, digit => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
-  const lines = tidy.split("\n").map(line => line.replace(/[\u200e\u200f\u202a-\u202e]/g, "").replace(/\s+/g, " ").trim());
+// The option number nearest to a line, or -1 when every number is too far away.
+function nearest(run, y) {
+  let found = -1;
+  let gap = ROW_GAP;
+  run.forEach((entry, index) => {
+    const distance = Math.abs(entry.y - y);
+    if (distance <= gap) {
+      gap = distance;
+      found = index;
+    }
+  });
+  return found;
+}
+
+// The run of numbers 1, 2, 3, 4 carrying the check mark is the options; a question's
+// own numbered code lines are not.
+function optionRun(candidates, rows) {
+  const runs = [];
+  for (const candidate of candidates) {
+    const last = runs[runs.length - 1];
+    if (last !== undefined && candidate.n === last[last.length - 1].n + 1) last.push(candidate);
+    else if (candidate.n === 1) runs.push([candidate]);
+  }
+  const marked = runs.filter(run => rows.some(row => CHECK.test(row.text) && nearest(run, row.y) >= 0));
+  const usable = marked.length > 0 ? marked : runs.filter(run => run.length > 1);
+  return usable.length > 0 ? usable[usable.length - 1] : null;
+}
+
+function parseSheet(rows) {
   const blocks = [];
-  for (const line of lines.filter(item => item !== "")) {
-    if (HEADER.test(line)) {
-      blocks.push({ topic: headerTopic(line), lines: [] });
-    } else if (blocks.length > 0) {
-      blocks[blocks.length - 1].lines.push(line);
+  for (const row of rows) {
+    const text = row.text.replace(/\s+/g, " ").trim();
+    if (HEADER.test(text)) {
+      blocks.push({ topic: (text.split("·")[1] || "").trim(), keep: !SKIP_TYPE.test(text), rows: [] });
+    } else if (blocks.length > 0 && !FURNITURE.test(text) && !ARABIC.test(text)) {
+      blocks[blocks.length - 1].rows.push({ y: row.y, text: text });
     }
   }
-  return blocks.map(toQuestion).filter(question => question !== null);
-}
-
-// What is left of the header once the set number, the question number and the type are removed.
-function headerTopic(line) {
-  return line.replace(HEADER, "")
-    .replace(/(?:^|\s)(?:q|س|السؤال)\s*\d{1,3}/i, "")
-    .replace(TYPE_WORD, "")
-    .replace(/[-–—|:·]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  return blocks.filter(block => block.keep).map(toQuestion).filter(question => question !== null);
 }
 
 function toQuestion(block) {
-  const first = block.lines.findIndex(line => OPTION_LINE.test(line));
-  if (first === -1) {
-    return null;
-  }
-  const text = block.lines.slice(0, first).join(" ").trim();
-  const options = [];
-  for (const line of block.lines.slice(first)) {
-    if (OPTION_LINE.test(line)) {
-      options.push(line.replace(OPTION_LINE, ""));
-    } else if (options.length > 0) {
-      options[options.length - 1] += " " + line;
+  const rows = block.rows;
+  const candidates = rows.map((row, i) => ({ i: i, n: OPTION.test(row.text) ? Number(OPTION.exec(row.text)[1]) : 0 }))
+    .filter(candidate => candidate.n > 0);
+  const found = optionRun(candidates, rows);
+  if (found === null) return null;
+  const run = found.map(candidate => ({ i: candidate.i, y: rows[candidate.i].y }));
+  const starts = run.map(entry => entry.i);
+  const parts = run.map(() => []);
+  const question = [];
+  let correct = -1;
+  rows.forEach((row, i) => {
+    const near = nearest(run, row.y);
+    if (near >= 0) {
+      const marked = CHECK.test(row.text);
+      let clean = starts.includes(i) ? row.text.replace(OPTION, "") : row.text;
+      if (marked) clean = clean.replace(CHECK, " ").replace(/\bcorrect\b/i, " ");
+      parts[near].push(clean);
+      if (marked) correct = near;
+    } else if (i < run[0].i) {
+      question.push(row.text);
     }
-  }
-  const correct = options.findIndex(option => CHECK.test(option));
-  const cleaned = options.map(option => option.replace(CHECK, "").replace(/\s+/g, " ").trim());
-  if (text === "" || cleaned.length < 2 || correct < 0) {
-    return null;
-  }
-  return { category: block.topic, categoryAr: block.topic, text: text, options: cleaned, correct: correct };
+  });
+  const text = question.reduce((all, line) => all === "" ? line : all + (OPTION.test(line) ? "\n" : " ") + line, "");
+  const options = parts.map(part => part.join(" ").replace(/\s+/g, " ").trim());
+  if (text === "" || options.length < 2 || correct < 0 || options.some(option => option === "")) return null;
+  return { category: block.topic, categoryAr: block.topic, text: text, options: options, correct: correct };
 }
 
 // The PDF picker: the name and size are shown, the file is read here, and nothing is uploaded.
