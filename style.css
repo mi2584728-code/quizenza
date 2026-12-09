@@ -209,7 +209,7 @@ body {
   box-shadow: 0 0 16px rgba(46, 230, 214, .75);
 }
 
-#question-text { margin: 0 0 18px; font-size: 1.3rem; font-weight: 700; line-height: 1.45; letter-spacing: -.2px; }
+#question-text { margin: 0 0 18px; font-size: 1.3rem; font-weight: 700; line-height: 1.45; letter-spacing: -.2px; white-space: pre-line; overflow-wrap: anywhere; }
 
 #options { display: grid; gap: 10px; }
 
