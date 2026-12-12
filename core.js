@@ -275,6 +275,38 @@
       duelAgain: "تحدٍّ جديد",
       needNames: "اكتب اسمي اللاعبين.",
       cheatNote: "غادرت الشاشة {n} مرة أثناء الاختبار.",
+      navAbout: "عن التطبيق",
+      feat1T: "بنك أسئلة متعدد المواد",
+      feat1D: "٨٠ سؤالاً في جافا وقواعد البيانات والرياضيات والعلوم والعربية والإنجليزية، بثلاثة مستويات.",
+      feat2T: "نتيجة وشرح فوري",
+      feat2D: "كل سؤال يُصحح فوراً مع شرح، وفي النهاية مراجعة للأخطاء فقط.",
+      feat3T: "يعمل بدون إنترنت",
+      feat3D: "ثبّت التطبيق على الهاتف وافتحه بدون شبكة، ونتائجك محفوظة على جهازك.",
+      howTitle: "كيف يعمل؟",
+      how1T: "اختر",
+      how1D: "الصف والمادة والمستوى وعدد الأسئلة.",
+      how2T: "أجب",
+      how2D: "مؤقت لكل سؤال، وشرح بعد كل إجابة.",
+      how3T: "راجع",
+      how3D: "نتيجتك وأخطاءك وسجلك وشهادتك.",
+      ctaTeacherT: "للمدرس: جلسة صف بكود واحد",
+      ctaTeacherD: "أنشئ جلسة، أعطِ الطلاب الكود، وتابع النتائج على الشاشة أو صدّرها CSV.",
+      aboutEyebrow: "عن التطبيق",
+      aboutTitle: "عن Quizenza",
+      aboutLead: "تطبيق اختبارات تفاعلي يعمل في المتصفح، وهو النسخة الويب من مشروع Quizenza، ويصلح لأي مادة دراسية.",
+      aboutWhatT: "ما هو؟",
+      aboutWhatD: "منصة أسئلة اختيار من متعدد: يختار الطالب الصف والمادة والمستوى، ويجيب مع مؤقت وشرح لكل سؤال، ثم يرى نتيجته وأخطاءه. وللمدرس جلسة صف بكود ولوحة نتائج وتصدير CSV.",
+      aboutHowT: "كيف يعمل؟",
+      aboutHowD: "كل شيء يجري داخل المتصفح: الأسئلة تُقرأ من ملف bank.json، والنتائج تُحفظ في localStorage على الجهاز. لا يوجد خادم ولا تسجيل حساب، ويمكن تثبيت التطبيق والعمل به بدون إنترنت.",
+      aboutDataT: "البيانات",
+      aboutDataD: "نفس فكرة الجداول الأربعة في النسخة المكتبية: المواد، والأسئلة، والخيارات، والمحاولات، لكنها مخزنة في المتصفح بدل SQLite.",
+      aboutTechT: "البناء",
+      aboutTechD: "HTML وCSS وJavaScript بدون أي مكتبات خارجية. الشهادة تُرسم على canvas وتُحوَّل إلى ملف PDF، وكود QR ملف ثابت داخل المشروع، وورقة الأسئلة تعتمد ورقة أنماط خاصة بالطباعة.",
+      aboutDefenceT: "ثلاث نقاط للمناقشة",
+      aboutDefence1: "الأسئلة تُفلتر من bank.json حسب الصف والمستوى ثم تُخلط قبل كل محاولة.",
+      aboutDefence2: "كل محاولة تُسجَّل في localStorage بنتيجة كل سؤال وزمنه، ومنها تُحسب النقاط والأوسمة.",
+      aboutDefence3: "المدرس ينشئ جلسة بكود، والنتائج تظهر مباشرة على الشاشة وتُصدَّر CSV.",
+      bigText: "تكبير الخط",
       shareBtn: "شارك النتيجة على واتساب",
       shareText: "حصلت على {score} من {total} ({pct}%) في اختبار {subject} على Quizenza",
       pass: "ناجح",
@@ -465,6 +497,38 @@
       duelAgain: "New duel",
       needNames: "Type both players' names.",
       cheatNote: "You left the screen {n} times during the quiz.",
+      navAbout: "About",
+      feat1T: "A bank for every subject",
+      feat1D: "80 questions in Java, databases, math, science, Arabic and English, at three levels.",
+      feat2T: "Instant score and explanation",
+      feat2D: "Every question is marked at once with an explanation, then a review of the mistakes only.",
+      feat3T: "Works offline",
+      feat3D: "Install it on a phone and open it with no connection; your results stay on the device.",
+      howTitle: "How it works",
+      how1T: "Choose",
+      how1D: "Grade, subject, level and how many questions.",
+      how2T: "Answer",
+      how2D: "A timer per question and an explanation after each answer.",
+      how3T: "Review",
+      how3D: "Your score, your mistakes, your history and your certificate.",
+      ctaTeacherT: "For teachers: a class session with one code",
+      ctaTeacherD: "Create a session, give the class the code, follow the results on the board or export them as CSV.",
+      aboutEyebrow: "About",
+      aboutTitle: "About Quizenza",
+      aboutLead: "An interactive quiz app that runs in the browser: the web edition of the Quizenza project, usable for any school subject.",
+      aboutWhatT: "What it is",
+      aboutWhatD: "A multiple-choice platform: the student picks a grade, subject and level, answers with a timer and an explanation for every question, then sees the score and the mistakes. Teachers get a class session with a code, a results board and CSV export.",
+      aboutHowT: "How it works",
+      aboutHowD: "Everything happens in the browser: questions are read from bank.json and results are kept in localStorage on the device. No server, no account, and the app can be installed and used offline.",
+      aboutDataT: "The data",
+      aboutDataD: "The same idea as the four tables in the desktop version - subjects, questions, options and attempts - stored in the browser instead of SQLite.",
+      aboutTechT: "Built with",
+      aboutTechD: "HTML, CSS and JavaScript with no external libraries. The certificate is drawn on a canvas and wrapped into a PDF, the QR code is a file in the project, and the question paper uses a print stylesheet.",
+      aboutDefenceT: "Three points for the defence",
+      aboutDefence1: "Questions are filtered from bank.json by grade and level, then shuffled before every attempt.",
+      aboutDefence2: "Each attempt is stored in localStorage with the result and time of every question, and points and badges are derived from it.",
+      aboutDefence3: "The teacher creates a session with a code; results appear on the board and export to CSV.",
+      bigText: "Bigger text",
       shareBtn: "Share on WhatsApp",
       shareText: "I scored {score} of {total} ({pct}%) in the {subject} quiz on Quizenza",
       pass: "Passed",
@@ -528,6 +592,11 @@
     document.documentElement.dataset.big = settings.bigText ? "1" : "0";
     const theme = document.getElementById("theme");
     if (theme) theme.setAttribute("aria-label", QZ.t(settings.theme === "light" ? "themeDark" : "themeLight"));
+    const big = document.getElementById("big");
+    if (big) {
+      big.setAttribute("aria-label", QZ.t("bigText"));
+      big.classList.toggle("on", !!settings.bigText);
+    }
     const sound = document.getElementById("sound");
     if (sound) {
       sound.setAttribute("aria-label", QZ.t(settings.sound ? "soundOff" : "soundOn"));
@@ -548,6 +617,7 @@
       '<a href="#/favourites" data-nav="favourites">' + QZ.t("navFavourites") + "</a>" +
       '<a href="#/cards" data-nav="cards">' + QZ.t("navCards") + "</a>" +
       '<a href="#/duel" data-nav="duel">' + QZ.t("navDuel") + "</a>" +
+      '<a href="#/about" data-nav="about">' + QZ.t("navAbout") + "</a>" +
       '<a href="#/teacher" data-nav="teacher">' + QZ.t("navTeacher") + "</a>";
   }
   QZ.paint = paint;
@@ -665,7 +735,9 @@
   };
 
   function show(name) {
-    const view = views[name] ? name : "home";
+    // A page with no script of its own (the about page) is still a page.
+    const exists = !!views[name] || !!document.querySelector('[data-view="' + name + '"]');
+    const view = exists ? name : "home";
     document.querySelectorAll("[data-view]").forEach((section) => {
       section.hidden = section.dataset.view !== view;
     });

@@ -9,7 +9,7 @@
 <link rel="icon" href="logo.svg">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <a class="skip" href="#app">تخطَّ إلى المحتوى</a>
@@ -25,6 +25,7 @@
       <button class="pill icon" id="sound" type="button" aria-label="Sound">
         <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 9h3l4-4v14l-4-4H4z" fill="currentColor"/><path d="M15 8.5a5 5 0 0 1 0 7M17.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </button>
+      <button class="pill icon" id="big" type="button" aria-label="Text size"><span class="aa">A</span></button>
       <button class="pill icon" id="theme" type="button" aria-label="Theme">
         <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
       </button>
@@ -51,6 +52,32 @@
       </div>
       <p class="hint" data-t="heroHint"></p>
     </div>
+    <div class="grid-3">
+      <div class="card feat"><b data-t="feat1T"></b><p data-t="feat1D"></p></div>
+      <div class="card feat"><b data-t="feat2T"></b><p data-t="feat2D"></p></div>
+      <div class="card feat"><b data-t="feat3T"></b><p data-t="feat3D"></p></div>
+    </div>
+
+    <div class="card">
+      <h3 data-t="howTitle"></h3>
+      <ol class="steps">
+        <li><i>1</i><b data-t="how1T"></b><span data-t="how1D"></span></li>
+        <li><i>2</i><b data-t="how2T"></b><span data-t="how2D"></span></li>
+        <li><i>3</i><b data-t="how3T"></b><span data-t="how3D"></span></li>
+      </ol>
+    </div>
+
+    <div class="card cta-card">
+      <div>
+        <b data-t="ctaTeacherT"></b>
+        <p class="hint" data-t="ctaTeacherD"></p>
+      </div>
+      <div class="row">
+        <button class="btn small" id="cta-teacher" type="button" data-t="navTeacher"></button>
+        <button class="btn ghost small" id="cta-duel" type="button" data-t="navDuel"></button>
+      </div>
+    </div>
+
     <div class="card qr-card">
       <div class="qr-text">
         <h3 data-t="qrTitle"></h3>
@@ -188,6 +215,30 @@
   </section>
 
 
+  <section class="view" data-view="about" hidden>
+    <div class="card">
+      <p class="eyebrow" data-t="aboutEyebrow"></p>
+      <h2 data-t="aboutTitle"></h2>
+      <p class="lead" data-t="aboutLead"></p>
+      <div class="about-block"><h3 data-t="aboutWhatT"></h3><p data-t="aboutWhatD"></p></div>
+      <div class="about-block"><h3 data-t="aboutHowT"></h3><p data-t="aboutHowD"></p></div>
+      <div class="about-block"><h3 data-t="aboutDataT"></h3><p data-t="aboutDataD"></p></div>
+      <div class="about-block"><h3 data-t="aboutTechT"></h3><p data-t="aboutTechD"></p></div>
+      <div class="about-block">
+        <h3 data-t="aboutDefenceT"></h3>
+        <ol class="steps small">
+          <li><i>1</i><span data-t="aboutDefence1"></span></li>
+          <li><i>2</i><span data-t="aboutDefence2"></span></li>
+          <li><i>3</i><span data-t="aboutDefence3"></span></li>
+        </ol>
+      </div>
+      <div class="row">
+        <button class="btn" id="about-start" type="button" data-t="start"></button>
+        <a class="btn ghost" href="https://github.com/mi2584728-code/quizenza" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
   <section class="view" data-view="paper" hidden>
     <div class="paper" id="paper-sheet">
       <header class="paper-head">
@@ -318,13 +369,13 @@
   </div>
 </div>
 
-<script src="bank-fallback.js?v=12"></script>
-<script src="core.js?v=12"></script>
-<script src="sound.js?v=12"></script>
-<script src="pdf.js?v=12"></script>
-<script src="app-quiz.js?v=12"></script>
-<script src="app-more.js?v=12"></script>
-<script src="app-teacher.js?v=12"></script>
-<script src="app-duel.js?v=12"></script>
+<script src="bank-fallback.js?v=14"></script>
+<script src="core.js?v=14"></script>
+<script src="sound.js?v=14"></script>
+<script src="pdf.js?v=14"></script>
+<script src="app-quiz.js?v=14"></script>
+<script src="app-more.js?v=14"></script>
+<script src="app-teacher.js?v=14"></script>
+<script src="app-duel.js?v=14"></script>
 </body>
 </html>

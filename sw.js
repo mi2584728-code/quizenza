@@ -1,7 +1,7 @@
 // Quizenza web — service worker: keep the app and the question bank on the
 // device so it opens and works with no connection.
 
-const CACHE = "quizenza-v12";
+const CACHE = "quizenza-v13";
 const SHELL = [
   "./",
   "index.html",

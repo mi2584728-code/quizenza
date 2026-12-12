@@ -286,6 +286,13 @@
     QZ.sound.tap();
   }
 
+  function toggleBig() {
+    QZ.state.settings.bigText = !QZ.state.settings.bigText;
+    QZ.save();
+    QZ.applyLook();
+    QZ.sound.tap();
+  }
+
   function toggleSound() {
     QZ.state.settings.sound = !QZ.state.settings.sound;
     QZ.save();
@@ -348,6 +355,10 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     byId("theme").addEventListener("click", toggleTheme);
+    byId("big").addEventListener("click", toggleBig);
+    byId("cta-teacher").addEventListener("click", () => QZ.go("teacher"));
+    byId("cta-duel").addEventListener("click", () => QZ.go("duel"));
+    byId("about-start").addEventListener("click", () => QZ.go("setup"));
     byId("sound").addEventListener("click", toggleSound);
     byId("cert-btn").addEventListener("click", openCertificate);
     byId("cert-cancel").addEventListener("click", closeCertificate);
