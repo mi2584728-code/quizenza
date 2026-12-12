@@ -1,7 +1,7 @@
 // Quizenza web — service worker: keep the app and the question bank on the
 // device so it opens and works with no connection.
 
-const CACHE = "quizenza-v7";
+const CACHE = "quizenza-v8";
 const SHELL = [
   "./",
   "index.html",
@@ -54,7 +54,7 @@ self.addEventListener("fetch", (event) => {
 
   // Everything else: the stored copy first, then the network.
   event.respondWith(
-    caches.match(request).then((hit) => {
+    caches.match(request, { ignoreSearch: true }).then((hit) => {
       if (hit) return hit;
       return fetch(request).then((response) => {
         if (response.ok) {
