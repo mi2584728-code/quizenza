@@ -174,6 +174,25 @@
       certCancel: "إلغاء",
       certReady: "الشهادة جاهزة، ابحث عنها في التنزيلات.",
       certNeed: "الشهادة تُتاح عند النجاح بنسبة ٦٠٪ أو أكثر.",
+      navHistory: "السجل",
+      profileTitle: "ملفك",
+      points: "النقاط",
+      streak: "أيام متتالية",
+      todayGoal: "هدف اليوم",
+      goalDone: "{done} من {goal} سؤال",
+      badges: "الأوسمة",
+      bFirst: "أول اختبار",
+      bPerfect: "علامة كاملة",
+      bFive: "خمسة اختبارات",
+      bStreak: "ثلاثة أيام",
+      bCert: "شهادة",
+      locked: "مقفل",
+      historyEyebrow: "السجل",
+      historyTitle: "كل محاولاتك",
+      historyLead: "اضغط أي محاولة لمراجعة أسئلتها.",
+      noHistory: "لا محاولات بعد.",
+      install: "ثبّت التطبيق",
+      offlineReady: "التطبيق يعمل بدون إنترنت بعد أول زيارة.",
       shareBtn: "شارك النتيجة على واتساب",
       shareText: "حصلت على {score} من {total} ({pct}%) في اختبار {subject} على Quizenza",
       pass: "ناجح",
@@ -263,6 +282,25 @@
       certCancel: "Cancel",
       certReady: "Certificate ready, look in your downloads.",
       certNeed: "The certificate unlocks at 60% or more.",
+      navHistory: "History",
+      profileTitle: "Your profile",
+      points: "Points",
+      streak: "Day streak",
+      todayGoal: "Today's goal",
+      goalDone: "{done} of {goal} questions",
+      badges: "Badges",
+      bFirst: "First quiz",
+      bPerfect: "Full marks",
+      bFive: "Five quizzes",
+      bStreak: "Three days",
+      bCert: "Certificate",
+      locked: "Locked",
+      historyEyebrow: "History",
+      historyTitle: "All your attempts",
+      historyLead: "Tap an attempt to review its questions.",
+      noHistory: "No attempts yet.",
+      install: "Install app",
+      offlineReady: "The app works offline after the first visit.",
       shareBtn: "Share on WhatsApp",
       shareText: "I scored {score} of {total} ({pct}%) in the {subject} quiz on Quizenza",
       pass: "Passed",
@@ -338,7 +376,8 @@
     nav.innerHTML =
       '<a href="#/home" data-nav="home">' + QZ.t("navHome") + "</a>" +
       '<a href="#/setup" data-nav="setup">' + QZ.t("navStart") + "</a>" +
-      '<a href="#/scores" data-nav="scores">' + QZ.t("navScores") + "</a>";
+      '<a href="#/scores" data-nav="scores">' + QZ.t("navScores") + "</a>" +
+      '<a href="#/history" data-nav="history">' + QZ.t("navHistory") + "</a>";
   }
   QZ.paint = paint;
 
@@ -497,7 +536,42 @@
       });
     }
     route();
+    watchInstall();
+    registerWorker();
   };
+
+  // Installing from the browser: keep the event so the home button can use it.
+  let installEvent = null;
+
+  function watchInstall() {
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      installEvent = event;
+      const button = document.getElementById("install-btn");
+      if (button) button.hidden = false;
+    });
+  }
+
+  QZ.install = async function () {
+    if (!installEvent) return false;
+    installEvent.prompt();
+    try {
+      await installEvent.userChoice;
+    } catch (error) {
+      // the visitor closed the prompt, nothing to do
+    }
+    installEvent = null;
+    const button = document.getElementById("install-btn");
+    if (button) button.hidden = true;
+    return true;
+  };
+
+  // Keep the app and the question bank on the device for offline use.
+  function registerWorker() {
+    if (!("serviceWorker" in navigator)) return;
+    if (location.protocol !== "https:" && location.hostname !== "localhost") return;
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
 
   document.addEventListener("DOMContentLoaded", QZ.init);
 })();

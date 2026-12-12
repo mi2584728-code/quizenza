@@ -8,6 +8,135 @@
   const percentOf = (attempt) => (attempt.total ? Math.round((attempt.score / attempt.total) * 100) : 0);
   const examOnly = () => (QZ.state.attempts || []).filter((attempt) => (attempt.mode || "exam") !== "practice");
 
+
+  // ---------------------------------------------------------- your profile
+  // Points, streak and badges are worked out from the saved attempts, so they
+  // can never drift or count the same round twice.
+
+  const dayKey = (value) => {
+    const date = new Date(value);
+    if (isNaN(date.getTime())) return "";
+    return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+  };
+
+  function pointsOf() {
+    return (QZ.state.attempts || []).reduce((sum, attempt) => {
+      const practice = (attempt.mode || "exam") === "practice";
+      const base = (practice ? 5 : 10) * (attempt.score || 0);
+      const bonus = !practice && attempt.total >= 5 && attempt.score === attempt.total ? 25 : 0;
+      return sum + base + bonus;
+    }, 0);
+  }
+
+  function streakOf() {
+    const days = [...new Set((QZ.state.attempts || []).map((attempt) => dayKey(attempt.at)).filter(Boolean))].sort().reverse();
+    if (!days.length) return 0;
+    const today = dayKey(Date.now());
+    const yesterday = dayKey(Date.now() - 86400000);
+    if (days[0] !== today && days[0] !== yesterday) return 0;
+    let count = 1;
+    for (let i = 1; i < days.length; i++) {
+      const previous = new Date(days[i - 1] + "T12:00:00");
+      const expected = dayKey(previous.getTime() - 86400000);
+      if (days[i] !== expected) break;
+      count++;
+    }
+    return count;
+  }
+
+  function todayDone() {
+    const today = dayKey(Date.now());
+    return (QZ.state.attempts || [])
+      .filter((attempt) => dayKey(attempt.at) === today)
+      .reduce((sum, attempt) => sum + (attempt.answers ? attempt.answers.length : 0), 0);
+  }
+
+  function badgesOf() {
+    const attempts = QZ.state.attempts || [];
+    const exam = examOnly();
+    const perfect = attempts.some((attempt) => attempt.total >= 5 && attempt.score === attempt.total);
+    const certificate = attempts.some((attempt) => percentOf(attempt) >= 60);
+    return [
+      { id: "bFirst", on: attempts.length > 0 },
+      { id: "bPerfect", on: perfect },
+      { id: "bFive", on: exam.length >= 5 },
+      { id: "bStreak", on: streakOf() >= 3 },
+      { id: "bCert", on: certificate },
+    ];
+  }
+
+  function renderProfile() {
+    const box = byId("profile-card");
+    if (!box) return;
+    const goal = (QZ.state.profile.goal && QZ.state.profile.goal.perDay) || 10;
+    const done = todayDone();
+    const width = Math.min(100, Math.round((done / goal) * 100));
+    box.innerHTML =
+      '<p class="eyebrow">' + QZ.esc(QZ.t("profileTitle")) + "</p>" +
+      '<div class="profile-grid">' +
+      '<div class="pstat"><span>' + QZ.esc(QZ.t("points")) + "</span><b>" + pointsOf() + "</b></div>" +
+      '<div class="pstat"><span>' + QZ.esc(QZ.t("streak")) + "</span><b>" + streakOf() + "</b></div>" +
+      '<div class="pstat wide"><span>' + QZ.esc(QZ.t("todayGoal")) + "</span><b>" +
+      QZ.esc(QZ.t("goalDone", { done: done, goal: goal })) + '</b><i class="mini"><i style="width:' + width + '%"></i></i></div>' +
+      "</div>" +
+      '<p class="badges-title">' + QZ.esc(QZ.t("badges")) + "</p>" +
+      '<div class="badges">' +
+      badgesOf()
+        .map((badge) => {
+          return (
+            '<span class="badge' + (badge.on ? " on" : "") + '" title="' + QZ.esc(QZ.t(badge.on ? badge.id : "locked")) + '">' +
+            (badge.on ? "★ " : "☆ ") + QZ.esc(QZ.t(badge.id)) + "</span>"
+          );
+        })
+        .join("") +
+      "</div>";
+  }
+
+  // --------------------------------------------------------------- history
+
+  QZ.register("history", { render: renderHistory });
+
+  function renderHistory() {
+    const list = byId("history-list");
+    const rows = (QZ.state.attempts || []).slice().reverse().slice(0, 60);
+    if (!rows.length) {
+      list.innerHTML = '<li class="empty">' + QZ.esc(QZ.t("noHistory")) + "</li>";
+      return;
+    }
+    list.innerHTML = rows
+      .map((attempt, index) => {
+        const practice = (attempt.mode || "exam") === "practice";
+        return (
+          '<li class="board-row" data-attempt="' + QZ.esc(attempt.id) + '">' +
+          '<span class="rank">' + (index + 1) + "</span>" +
+          '<span class="board-main"><b>' + QZ.esc(QZ.label(QZ.bank.subjects, attempt.subject)) +
+          (practice ? " · " + QZ.esc(QZ.t("modePractice")) : "") + "</b>" +
+          "<i>" + QZ.esc(QZ.label(QZ.bank.grades, attempt.grade)) + " · " + QZ.esc(QZ.fmtDate(attempt.at)) + "</i></span>" +
+          '<span class="board-score"><b>' + percentOf(attempt) + "%</b><i>" +
+          QZ.esc(QZ.t("scoreOf", { a: attempt.score, b: attempt.total })) + "</i></span>" +
+          "</li>"
+        );
+      })
+      .join("");
+    list.querySelectorAll("[data-attempt]").forEach((row) => {
+      row.addEventListener("click", () => {
+        const attempt = (QZ.state.attempts || []).find((item) => item.id === row.dataset.attempt);
+        if (!attempt) return;
+        QZ.lastResult = attempt;
+        QZ.go("review");
+      });
+    });
+  }
+
+  // The home page shows the profile under the hero.
+  const heroRender = QZ.views.home.render;
+  QZ.register("home", {
+    render() {
+      heroRender();
+      renderProfile();
+    },
+  });
+
   // ------------------------------------------------------------ scores view
 
   QZ.register("scores", { render: renderScores });
@@ -113,6 +242,7 @@
     byId("cert-cancel").addEventListener("click", closeCertificate);
     byId("cert-go").addEventListener("click", makeCertificate);
     byId("share-btn").addEventListener("click", shareResult);
+    byId("install-btn").addEventListener("click", () => QZ.install());
     byId("cert-sheet").addEventListener("click", (event) => {
       if (event.target === byId("cert-sheet")) closeCertificate();
     });

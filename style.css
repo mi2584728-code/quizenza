@@ -533,3 +533,43 @@ html[data-theme="light"] .rank { background: rgba(13, 27, 58, .08); }
 html[data-theme="light"] .opt:hover:not(:disabled) { background: rgba(13, 27, 58, .06); }
 
 html[data-theme="light"] .resume { background: linear-gradient(180deg, rgba(245, 166, 35, .16), rgba(245, 166, 35, .05)); }
+
+/* ---------------------------------------------------------------- profile */
+
+.profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
+
+.pstat {
+  display: flex; flex-direction: column; gap: 3px; padding: 11px 12px;
+  border: 1px solid var(--line); border-radius: 13px; background: rgba(255, 255, 255, .04);
+}
+
+.pstat span { font-size: .72rem; color: var(--muted); }
+
+.pstat b { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+
+.pstat.wide { grid-column: 1 / -1; }
+
+.mini { display: block; height: 5px; margin-top: 7px; border-radius: 999px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+
+.mini i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3df2e0, #16c6bb); transition: width .3s ease; }
+
+.badges-title {
+  margin-top: 14px; font-size: .72rem; font-weight: 700; letter-spacing: 1.2px;
+  text-transform: uppercase; color: var(--muted);
+}
+
+[dir="rtl"] .badges-title { letter-spacing: 0; }
+
+.badges { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+
+.badge {
+  font-size: .76rem; font-weight: 600; padding: 6px 11px; border-radius: 999px;
+  border: 1px solid var(--line-2); color: var(--muted); background: rgba(255, 255, 255, .03);
+}
+
+.badge.on { color: var(--teal); border-color: rgba(46, 230, 214, .45); background: rgba(46, 230, 214, .1); }
+
+.board-row { cursor: pointer; }
+
+html[data-theme="light"] .pstat,
+html[data-theme="light"] .badge { background: rgba(13, 27, 58, .035); }

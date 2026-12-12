@@ -7,7 +7,9 @@
 <meta name="theme-color" content="#050b1c">
 <meta name="description" content="Quizenza: منصة اختبارات تفاعلية للطلاب والمدرسين، تعمل في المتصفح وتحفظ نتائجك على جهازك.">
 <link rel="icon" href="logo.svg">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#app">تخطَّ إلى المحتوى</a>
@@ -43,8 +45,12 @@
       <div class="row">
         <button class="btn wide" id="start-cta" type="button" data-t="start"></button>
       </div>
+      <div class="row">
+        <button class="btn ghost small" id="install-btn" type="button" data-t="install" hidden></button>
+      </div>
       <p class="hint" data-t="heroHint"></p>
     </div>
+    <div class="card profile" id="profile-card"></div>
   </section>
 
   <section class="view" data-view="setup" hidden>
@@ -132,6 +138,15 @@
     </div>
   </section>
 
+  <section class="view" data-view="history" hidden>
+    <div class="card">
+      <p class="eyebrow" data-t="historyEyebrow"></p>
+      <h2 data-t="historyTitle"></h2>
+      <p class="hint" data-t="historyLead"></p>
+      <ol class="board" id="history-list"></ol>
+    </div>
+  </section>
+
   <section class="view" data-view="scores" hidden>
     <div class="card">
       <p class="eyebrow" data-t="scoresEyebrow"></p>
@@ -160,11 +175,11 @@
   </div>
 </div>
 
-<script src="bank-fallback.js?v=6"></script>
-<script src="core.js?v=6"></script>
-<script src="sound.js?v=6"></script>
-<script src="pdf.js?v=6"></script>
-<script src="app-quiz.js?v=6"></script>
-<script src="app-more.js?v=6"></script>
+<script src="bank-fallback.js?v=7"></script>
+<script src="core.js?v=7"></script>
+<script src="sound.js?v=7"></script>
+<script src="pdf.js?v=7"></script>
+<script src="app-quiz.js?v=7"></script>
+<script src="app-more.js?v=7"></script>
 </body>
 </html>
