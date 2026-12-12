@@ -652,3 +652,41 @@ html[data-theme="light"] .badge { background: rgba(13, 27, 58, .035); }
 .flashcard.flipped .fc-hint { display: none; }
 
 html[data-theme="light"] .session { background: rgba(13, 27, 58, .035); }
+
+/* ------------------------------------------------------- QR, paper, locked */
+
+.qr-card { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+
+.qr-text h3 { color: var(--text); font-size: .95rem; letter-spacing: 0; text-transform: none; }
+
+.qr { width: 112px; height: 112px; border-radius: 12px; background: #fff; padding: 6px; flex: none; }
+
+.locked, .locked * { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+.paper {
+  padding: 24px 20px; border-radius: 18px; color: #10203f;
+  background: #fff; border: 1px solid rgba(13, 27, 58, .12);
+}
+
+.paper-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 2px solid #10203f; padding-bottom: 10px; }
+
+.paper-head b { display: block; font-size: 1.1rem; }
+
+.paper-head i { font-style: normal; font-size: .8rem; color: #5a6b8c; }
+
+.paper-list { margin: 16px 0 0; padding-inline-start: 20px; display: grid; gap: 14px; }
+
+.pq { font-size: .95rem; font-weight: 700; }
+
+.po { margin: 6px 0 0; padding-inline-start: 18px; font-size: .88rem; color: #2a3b5c; }
+
+.po li { margin-top: 3px; }
+
+.paper-foot { margin-top: 18px; padding-top: 10px; border-top: 1px solid rgba(13, 27, 58, .15); font-size: .74rem; color: #5a6b8c; }
+
+@media print {
+  .topbar, .site-foot, .no-print, .toast { display: none !important; }
+  body { background: #fff !important; }
+  .view { padding: 0 !important; animation: none !important; }
+  .paper { border: 0; padding: 0; }
+}

@@ -9,7 +9,7 @@
 <link rel="icon" href="logo.svg">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <a class="skip" href="#app">تخطَّ إلى المحتوى</a>
@@ -51,6 +51,13 @@
       </div>
       <p class="hint" data-t="heroHint"></p>
     </div>
+    <div class="card qr-card">
+      <div class="qr-text">
+        <h3 data-t="qrTitle"></h3>
+        <p class="hint" data-t="qrLead"></p>
+      </div>
+      <img class="qr" src="qr.png" alt="QR" width="128" height="128">
+    </div>
     <div class="card profile" id="profile-card"></div>
   </section>
 
@@ -83,6 +90,7 @@
 
       <p class="avail" id="avail"></p>
       <button class="btn wide" id="begin" type="button" data-t="begin"></button>
+      <button class="btn ghost wide" id="paper-btn" type="button" data-t="paperBtn"></button>
     </div>
   </section>
 
@@ -179,6 +187,37 @@
     </div>
   </section>
 
+
+  <section class="view" data-view="paper" hidden>
+    <div class="paper" id="paper-sheet">
+      <header class="paper-head">
+        <div><b id="paper-title"></b><i id="paper-sub"></i></div>
+        <img src="logo.svg" alt="" width="44" height="44">
+      </header>
+      <ol class="paper-list" id="paper-list"></ol>
+      <p class="paper-foot" id="paper-foot"></p>
+    </div>
+    <div class="row no-print">
+      <button class="btn" id="paper-print" type="button" data-t="print"></button>
+      <button class="btn ghost" id="paper-back" type="button" data-t="back"></button>
+    </div>
+  </section>
+
+  <section class="view" data-view="duel" hidden>
+    <div class="card">
+      <p class="eyebrow" data-t="duelEyebrow"></p>
+      <h2 data-t="duelTitle"></h2>
+      <p class="hint" data-t="duelLead"></p>
+      <div class="join-row">
+        <input class="input" id="duel-1" type="text" maxlength="24" data-t-ph="player1">
+        <input class="input" id="duel-2" type="text" maxlength="24" data-t-ph="player2">
+      </div>
+      <div class="row">
+        <button class="btn" id="duel-go" type="button" data-t="duelStart"></button>
+      </div>
+    </div>
+    <div class="card" id="duel-result" hidden></div>
+  </section>
 
   <section class="view" data-view="teacher" hidden>
     <div class="card">
@@ -279,12 +318,13 @@
   </div>
 </div>
 
-<script src="bank-fallback.js?v=10"></script>
-<script src="core.js?v=10"></script>
-<script src="sound.js?v=10"></script>
-<script src="pdf.js?v=10"></script>
-<script src="app-quiz.js?v=10"></script>
-<script src="app-more.js?v=10"></script>
-<script src="app-teacher.js?v=10"></script>
+<script src="bank-fallback.js?v=12"></script>
+<script src="core.js?v=12"></script>
+<script src="sound.js?v=12"></script>
+<script src="pdf.js?v=12"></script>
+<script src="app-quiz.js?v=12"></script>
+<script src="app-more.js?v=12"></script>
+<script src="app-teacher.js?v=12"></script>
+<script src="app-duel.js?v=12"></script>
 </body>
 </html>

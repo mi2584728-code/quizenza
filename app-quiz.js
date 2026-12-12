@@ -183,6 +183,7 @@
       answers: [],
       startedAt: Date.now(),
       left: items[0].limit * 1000,
+      cheat: { blurs: 0 },
     };
     QZ.save();
     QZ.go("quiz");
@@ -225,6 +226,7 @@
     byId("total").textContent = round.items.length;
     byId("score").textContent = scoreOf(round);
     byId("bar").style.width = (round.index / round.items.length) * 100 + "%";
+    document.body.classList.add("locked");
     byId("question-text").textContent = text.q;
 
     const star = byId("fav");
@@ -342,6 +344,18 @@
     byId("next").focus({ preventScroll: true });
   }
 
+  document.addEventListener("visibilitychange", () => {
+    const round = QZ.state.session;
+    if (!document.hidden || !round || QZ.current() !== "quiz") return;
+    round.cheat = round.cheat || { blurs: 0 };
+    round.cheat.blurs++;
+    QZ.save();
+  });
+
+  document.addEventListener("copy", (event) => {
+    if (QZ.current() === "quiz") event.preventDefault();
+  });
+
   document.addEventListener("DOMContentLoaded", () => {
     const next = byId("next");
     if (next) {
@@ -375,6 +389,7 @@
     if (quit) {
       quit.addEventListener("click", () => {
         clearInterval(timer);
+        document.body.classList.remove("locked");
         QZ.go("home");
       });
     }
@@ -400,9 +415,37 @@
 
   function finishRun() {
     clearInterval(timer);
+    document.body.classList.remove("locked");
     const round = session();
     if (!round) {
       QZ.go("result");
+      return;
+    }
+
+    // A duel is played twice on the same questions, one player after the other.
+    if ((round.config.mode || "exam") === "duel" && round.duel) {
+      const duel = round.duel;
+      if (duel.turn === 1) {
+        duel.p1.score = scoreOf(round);
+        duel.p1.total = round.items.length;
+        duel.turn = 2;
+        round.index = 0;
+        round.answers = [];
+        round.startedAt = Date.now();
+        round.cheat = { blurs: 0 };
+        round.items = round.items.map((item) => ({ qid: item.qid, order: QZ.shuffle([0, 1, 2, 3]), limit: item.limit }));
+        round.left = round.items[0].limit * 1000;
+        QZ.save();
+        QZ.go("quiz");
+        QZ.toast(QZ.t("duelTurn", { name: duel.p2.name }));
+        return;
+      }
+      duel.p2.score = scoreOf(round);
+      duel.p2.total = round.items.length;
+      QZ.duel = duel;
+      QZ.state.session = null;
+      QZ.save();
+      QZ.go("duel");
       return;
     }
     const attempt = {
@@ -415,6 +458,7 @@
       score: scoreOf(round),
       total: round.items.length,
       seconds: Math.round((Date.now() - round.startedAt) / 1000),
+      cheat: (round.cheat && round.cheat.blurs) || 0,
       answers: round.answers,
     };
     QZ.state.attempts.push(attempt);
@@ -442,6 +486,7 @@
   }
 
   function renderResult() {
+    document.body.classList.remove("locked");
     const attempt = lastAttempt();
     if (!attempt) {
       QZ.go("home");
@@ -466,10 +511,12 @@
       .map((pair) => "<li><span>" + QZ.esc(pair[0]) + "</span><b>" + QZ.esc(pair[1]) + "</b></li>")
       .join("");
 
-    const practice = (attempt.mode || "exam") === "practice";
+    const notes = [];
+    if ((attempt.mode || "exam") === "practice") notes.push(QZ.t("practiceNote"));
+    if (attempt.cheat) notes.push(QZ.t("cheatNote", { n: attempt.cheat }));
     const note = byId("result-note");
-    note.hidden = !practice;
-    note.textContent = practice ? QZ.t("practiceNote") : "";
+    note.hidden = notes.length === 0;
+    note.textContent = notes.join(" ");
 
     byId("cert-btn").hidden = percent < 60;
     byId("share-btn").textContent = QZ.t("shareBtn");
