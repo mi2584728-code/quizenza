@@ -152,6 +152,34 @@
       language: "اللغة",
       theme: "الوضع",
       loading: "جارٍ التحميل…",
+      navScores: "أفضل النتائج",
+      mode: "طريقة الاختبار",
+      modeExam: "اختبار موقوت",
+      modePractice: "تدريب بدون وقت",
+      practiceNote: "وضع التدريب: بدون مؤقت، والنتيجة لا تدخل لوحة أفضل النتائج.",
+      scoresEyebrow: "لوحة النتائج",
+      scoresTitle: "أفضل نتائجك",
+      scoresLead: "ترتيب أفضل عشر محاولات في وضع الاختبار على هذا الجهاز.",
+      noScores: "لا توجد نتائج بعد، ابدأ اختباراً وسيظهر هنا.",
+      rank: "الترتيب",
+      soundOn: "الصوت مفتوح",
+      soundOff: "الصوت مغلق",
+      themeLight: "الوضع الفاتح",
+      themeDark: "الوضع الداكن",
+      certBtn: "شهادة PDF",
+      certEyebrow: "شهادة",
+      certTitle: "شهادة إتمام",
+      certName: "اكتب اسمك كما تريده على الشهادة",
+      certGet: "حمّل الشهادة",
+      certCancel: "إلغاء",
+      certReady: "الشهادة جاهزة، ابحث عنها في التنزيلات.",
+      certNeed: "الشهادة تُتاح عند النجاح بنسبة ٦٠٪ أو أكثر.",
+      shareBtn: "شارك النتيجة على واتساب",
+      shareText: "حصلت على {score} من {total} ({pct}%) في اختبار {subject} على Quizenza",
+      pass: "ناجح",
+      fail: "لم تصل بعد",
+      settings: "إعدادات",
+      close: "إغلاق",
     },
     en: {
       tagline: "Interactive quizzes",
@@ -213,6 +241,34 @@
       language: "Language",
       theme: "Theme",
       loading: "Loading…",
+      navScores: "Best scores",
+      mode: "Quiz mode",
+      modeExam: "Timed exam",
+      modePractice: "Practice, no timer",
+      practiceNote: "Practice mode: no timer, and the result stays out of the best-scores board.",
+      scoresEyebrow: "Scores",
+      scoresTitle: "Your best results",
+      scoresLead: "The ten best exam attempts on this device.",
+      noScores: "No results yet. Start a quiz and it will show here.",
+      rank: "Rank",
+      soundOn: "Sound on",
+      soundOff: "Sound off",
+      themeLight: "Light mode",
+      themeDark: "Dark mode",
+      certBtn: "Certificate PDF",
+      certEyebrow: "Certificate",
+      certTitle: "Certificate of completion",
+      certName: "Type the name you want on the certificate",
+      certGet: "Download certificate",
+      certCancel: "Cancel",
+      certReady: "Certificate ready, look in your downloads.",
+      certNeed: "The certificate unlocks at 60% or more.",
+      shareBtn: "Share on WhatsApp",
+      shareText: "I scored {score} of {total} ({pct}%) in the {subject} quiz on Quizenza",
+      pass: "Passed",
+      fail: "Not yet",
+      settings: "Settings",
+      close: "Close",
     },
   };
 
@@ -256,8 +312,24 @@
     });
     const langButton = document.getElementById("lang");
     if (langButton) langButton.textContent = lang === "ar" ? "EN" : "ع";
+    applyLook();
     buildNav();
   }
+
+  // Theme and text size live on the root element so the stylesheet can switch.
+  function applyLook() {
+    const settings = QZ.state.settings;
+    document.documentElement.dataset.theme = settings.theme === "light" ? "light" : "dark";
+    document.documentElement.dataset.big = settings.bigText ? "1" : "0";
+    const theme = document.getElementById("theme");
+    if (theme) theme.setAttribute("aria-label", QZ.t(settings.theme === "light" ? "themeDark" : "themeLight"));
+    const sound = document.getElementById("sound");
+    if (sound) {
+      sound.setAttribute("aria-label", QZ.t(settings.sound ? "soundOff" : "soundOn"));
+      sound.classList.toggle("off", !settings.sound);
+    }
+  }
+  QZ.applyLook = applyLook;
 
   // The top bar links, rebuilt whenever the language changes.
   function buildNav() {
@@ -265,7 +337,8 @@
     if (!nav) return;
     nav.innerHTML =
       '<a href="#/home" data-nav="home">' + QZ.t("navHome") + "</a>" +
-      '<a href="#/setup" data-nav="setup">' + QZ.t("navStart") + "</a>";
+      '<a href="#/setup" data-nav="setup">' + QZ.t("navStart") + "</a>" +
+      '<a href="#/scores" data-nav="scores">' + QZ.t("navScores") + "</a>";
   }
   QZ.paint = paint;
 

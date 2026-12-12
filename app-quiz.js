@@ -111,6 +111,20 @@
       renderSetup();
     });
 
+    chips(
+      byId("mode-chips"),
+      [
+        { id: "exam", label: QZ.t("modeExam") },
+        { id: "practice", label: QZ.t("modePractice") },
+      ],
+      setup.mode || "exam",
+      (id) => {
+        setup.mode = id;
+        QZ.save();
+        renderSetup();
+      }
+    );
+
     const available = QZ.filterQuestions(setup).length;
     const counts = [5, 10, 15].filter((value) => value <= available).map((value) => ({ id: String(value), label: String(value) }));
     counts.push({ id: "all", label: QZ.t("all") + " (" + available + ")" });
@@ -216,7 +230,13 @@
     next.disabled = true;
     next.textContent = round.index === round.items.length - 1 ? QZ.t("last") : QZ.t("next");
 
-    startTimer(item);
+    clearInterval(timer);
+    if ((round.config.mode || "exam") === "practice") {
+      byId("timer").hidden = true;
+    } else {
+      byId("timer").hidden = false;
+      startTimer(item);
+    }
   }
 
   function scoreOf(round) {
@@ -271,6 +291,9 @@
     });
     QZ.save();
     clearInterval(timer);
+
+    if (chosen === correctPos) QZ.sound.correct();
+    else QZ.sound.wrong();
 
     byId("options").querySelectorAll(".opt").forEach((button) => {
       const pos = Number(button.dataset.pos);
@@ -359,6 +382,7 @@
     QZ.state.session = null;
     QZ.lastResult = attempt;
     QZ.save();
+    QZ.sound.finish();
     QZ.go("result");
   }
 
@@ -394,6 +418,15 @@
     ]
       .map((pair) => "<li><span>" + QZ.esc(pair[0]) + "</span><b>" + QZ.esc(pair[1]) + "</b></li>")
       .join("");
+
+    const practice = (attempt.mode || "exam") === "practice";
+    const note = byId("result-note");
+    note.hidden = !practice;
+    note.textContent = practice ? QZ.t("practiceNote") : "";
+
+    byId("cert-btn").hidden = percent < 60;
+    byId("share-btn").textContent = QZ.t("shareBtn");
+    byId("cert-btn").textContent = QZ.t("certBtn");
 
     const review = byId("review-btn");
     review.hidden = wrong.length === 0;

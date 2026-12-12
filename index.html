@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#050b1c">
 <meta name="description" content="Quizenza: منصة اختبارات تفاعلية للطلاب والمدرسين، تعمل في المتصفح وتحفظ نتائجك على جهازك.">
 <link rel="icon" href="logo.svg">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#app">تخطَّ إلى المحتوى</a>
@@ -20,6 +20,12 @@
     </a>
     <nav class="nav" id="nav" aria-label="القائمة"></nav>
     <div class="tools">
+      <button class="pill icon" id="sound" type="button" aria-label="Sound">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 9h3l4-4v14l-4-4H4z" fill="currentColor"/><path d="M15 8.5a5 5 0 0 1 0 7M17.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <button class="pill icon" id="theme" type="button" aria-label="Theme">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      </button>
       <button class="pill" id="lang" type="button" aria-label="Change language">EN</button>
     </div>
   </div>
@@ -58,6 +64,10 @@
       <div class="field">
         <h3 data-t="level"></h3>
         <div class="chips" id="level-chips" role="group"></div>
+      </div>
+      <div class="field">
+        <h3 data-t="mode"></h3>
+        <div class="chips" id="mode-chips" role="group"></div>
       </div>
       <div class="field">
         <h3 data-t="count"></h3>
@@ -100,6 +110,11 @@
       <p class="score-line" id="result-line"></p>
       <p class="hint" id="result-msg"></p>
       <ul class="stats" id="stats"></ul>
+      <p class="hint" id="result-note" hidden></p>
+      <div class="row">
+        <button class="btn" id="cert-btn" type="button" data-t="certBtn" hidden></button>
+        <button class="btn ghost" id="share-btn" type="button" data-t="shareBtn"></button>
+      </div>
       <div class="row">
         <button class="btn" id="review-btn" type="button" hidden></button>
         <button class="btn ghost" id="again" type="button" data-t="again"></button>
@@ -117,14 +132,39 @@
     </div>
   </section>
 
+  <section class="view" data-view="scores" hidden>
+    <div class="card">
+      <p class="eyebrow" data-t="scoresEyebrow"></p>
+      <h2 data-t="scoresTitle"></h2>
+      <p class="hint" data-t="scoresLead"></p>
+      <ol class="board" id="scores-list"></ol>
+    </div>
+  </section>
+
 </main>
 
 <footer class="wrap site-foot">
   <p><b>Quizenza</b> · <span data-t="footNote"></span></p>
 </footer>
 
-<script src="bank-fallback.js?v=4"></script>
-<script src="core.js?v=4"></script>
-<script src="app-quiz.js?v=4"></script>
+<div class="sheet" id="cert-sheet" hidden>
+  <div class="sheet-card card" role="dialog" aria-modal="true" aria-labelledby="cert-head">
+    <p class="eyebrow" data-t="certEyebrow"></p>
+    <h2 id="cert-head" data-t="certTitle"></h2>
+    <label class="hint" for="cert-name" data-t="certName"></label>
+    <input class="input" id="cert-name" type="text" maxlength="40" autocomplete="name">
+    <div class="row">
+      <button class="btn" id="cert-go" type="button" data-t="certGet"></button>
+      <button class="btn ghost" id="cert-cancel" type="button" data-t="certCancel"></button>
+    </div>
+  </div>
+</div>
+
+<script src="bank-fallback.js?v=6"></script>
+<script src="core.js?v=6"></script>
+<script src="sound.js?v=6"></script>
+<script src="pdf.js?v=6"></script>
+<script src="app-quiz.js?v=6"></script>
+<script src="app-more.js?v=6"></script>
 </body>
 </html>
