@@ -25,13 +25,18 @@
     session: null,
   });
 
+  // Fill a saved record with anything a newer build added. A value that is
+  // null in the defaults (an empty session) is replaced as a whole.
   function merge(base, saved) {
+    if (!base || typeof base !== "object" || Array.isArray(base)) {
+      return saved === undefined || saved === null ? base : saved;
+    }
     const out = base;
     for (const key of Object.keys(base)) {
-      const value = saved[key];
+      const value = saved ? saved[key] : undefined;
       if (value === undefined || value === null) continue;
       if (Array.isArray(base[key])) out[key] = Array.isArray(value) ? value : base[key];
-      else if (typeof base[key] === "object") out[key] = merge(base[key], value);
+      else if (base[key] && typeof base[key] === "object") out[key] = merge(base[key], value);
       else out[key] = value;
     }
     return out;
@@ -59,17 +64,19 @@
     return fresh;
   }
 
+  // A damaged or half-written record must never blank the page: fall back to
+  // the defaults and let the next save rewrite it.
   function read() {
     const base = defaults();
     let saved = null;
     try {
       saved = JSON.parse(localStorage.getItem(KEY));
+      if (!saved || typeof saved !== "object") return base;
+      if (saved.version !== 2) return migrate(saved, base);
+      return merge(base, saved);
     } catch (error) {
-      saved = null;
+      return base;
     }
-    if (!saved || typeof saved !== "object") return base;
-    if (saved.version !== 2) return migrate(saved, base);
-    return merge(base, saved);
   }
 
   QZ.state = read();
