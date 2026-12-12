@@ -1,0 +1,423 @@
+// Quizenza web — core: storage, language, routing and small helpers.
+// Everything lives in the browser: one localStorage record holds the data
+// (the same idea as the four tables in the desktop version) plus settings.
+
+(function () {
+  const QZ = (window.QZ = window.QZ || {});
+  const KEY = "quizenza";
+
+  // ---------------------------------------------------------------- storage
+
+  const defaults = () => ({
+    version: 2,
+    settings: { lang: "ar", theme: "dark", bigText: false, sound: true },
+    lastSetup: { grade: "s3", subject: "java", level: "all", count: 10, mode: "exam" },
+    attempts: [],
+    favourites: [],
+    custom: [],
+    sessions: {},
+    profile: {
+      points: 0,
+      badges: [],
+      streak: { last: null, days: 0 },
+      goal: { perDay: 10, date: null, done: 0 },
+    },
+    session: null,
+  });
+
+  function merge(base, saved) {
+    const out = base;
+    for (const key of Object.keys(base)) {
+      const value = saved[key];
+      if (value === undefined || value === null) continue;
+      if (Array.isArray(base[key])) out[key] = Array.isArray(value) ? value : base[key];
+      else if (typeof base[key] === "object") out[key] = merge(base[key], value);
+      else out[key] = value;
+    }
+    return out;
+  }
+
+  // The first release stored {categories, questions, options, attempts}; keep
+  // its attempts so the history is not lost when the app is updated.
+  function migrate(old, base) {
+    const fresh = base;
+    if (Array.isArray(old.attempts)) {
+      fresh.attempts = old.attempts.map((a, i) => ({
+        id: "legacy-" + i,
+        at: a.taken_at || new Date().toISOString(),
+        grade: "uni",
+        subject: "java",
+        level: "all",
+        mode: "exam",
+        score: a.score || 0,
+        total: a.total || 10,
+        seconds: 0,
+        answers: [],
+      }));
+    }
+    if (old.lang === "ar" || old.lang === "en") fresh.settings.lang = old.lang;
+    return fresh;
+  }
+
+  function read() {
+    const base = defaults();
+    let saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem(KEY));
+    } catch (error) {
+      saved = null;
+    }
+    if (!saved || typeof saved !== "object") return base;
+    if (saved.version !== 2) return migrate(saved, base);
+    return merge(base, saved);
+  }
+
+  QZ.state = read();
+
+  QZ.save = function () {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(QZ.state));
+    } catch (error) {
+      QZ.toast(QZ.t("storageFull"));
+    }
+  };
+
+  // ------------------------------------------------------------------- text
+
+  const TEXT = {
+    ar: {
+      tagline: "اختبارات تفاعلية",
+      navHome: "الرئيسية",
+      navStart: "اختبار جديد",
+      heroEyebrow: "منصة الاختبارات",
+      heroTitle: "اختبر نفسك في دقائق",
+      heroLead: "اختر صفك ومادتك، أجب عن الأسئلة، واعرف نتيجتك وشرح كل سؤال فوراً. لا حاجة لتسجيل حساب.",
+      heroHint: "كل شيء يعمل في المتصفح ويُحفظ على جهازك.",
+      start: "ابدأ الاختبار",
+      setupEyebrow: "اختبار جديد",
+      setupTitle: "اختر صفك ومادتك",
+      setupLead: "الخطوات بسيطة: الصف، ثم المادة، ثم المستوى وعدد الأسئلة.",
+      grade: "الصف الدراسي",
+      subject: "المادة",
+      level: "المستوى",
+      count: "عدد الأسئلة",
+      allLevels: "كل المستويات",
+      all: "كل الأسئلة",
+      available: "متاح {n} سؤالاً بهذا الاختيار",
+      none: "لا توجد أسئلة بهذا الاختيار، جرّب مادة أو مستوى آخر.",
+      begin: "ابدأ الآن",
+      time: "الوقت",
+      score: "النقاط",
+      quit: "إنهاء",
+      next: "التالي",
+      last: "النتيجة",
+      done: "انتهى الاختبار",
+      again: "أعد نفس الاختبار",
+      change: "اختبار آخر",
+      reviewEyebrow: "مراجعة",
+      reviewTitle: "الأسئلة التي أخطأت فيها",
+      back: "رجوع",
+      footNote: "نسخة الويب من مشروع Quizenza",
+      resumeTitle: "لديك اختبار لم يكتمل",
+      resumeText: "{subject} · سؤال {at} من {total}",
+      resume: "متابعة الاختبار",
+      discard: "ابدأ من جديد",
+      correct: "إجابة صحيحة",
+      wrong: "إجابة خاطئة",
+      timedOut: "انتهى وقت السؤال",
+      correctAnswer: "الإجابة الصحيحة",
+      yourAnswer: "إجابتك",
+      noAnswer: "لم تختر إجابة",
+      explain: "الشرح",
+      statCorrect: "صحيحة",
+      statWrong: "خاطئة",
+      statTime: "الوقت الكلي",
+      statAvg: "متوسط السؤال",
+      perfect: "علامة كاملة، أحسنت!",
+      great: "نتيجة ممتازة، اقتربت من الكمال.",
+      good: "نتيجة جيدة، راجع الأخطاء وستتحسن سريعاً.",
+      low: "تحتاج مراجعة، اقرأ الشرح ثم أعد الاختبار.",
+      scoreOf: "{a} من {b}",
+      seconds: "ث",
+      reviewCount: "مراجعة الأخطاء ({n})",
+      nothingWrong: "لا أخطاء للمراجعة.",
+      storageFull: "تعذر الحفظ على هذا الجهاز.",
+      language: "اللغة",
+      theme: "الوضع",
+      loading: "جارٍ التحميل…",
+    },
+    en: {
+      tagline: "Interactive quizzes",
+      navHome: "Home",
+      navStart: "New quiz",
+      heroEyebrow: "Quiz platform",
+      heroTitle: "Test yourself in minutes",
+      heroLead: "Pick your grade and subject, answer the questions, and see your score with an explanation for every question. No account needed.",
+      heroHint: "Everything runs in the browser and is saved on your device.",
+      start: "Start quiz",
+      setupEyebrow: "New quiz",
+      setupTitle: "Pick your grade and subject",
+      setupLead: "Grade, then subject, then level and number of questions.",
+      grade: "Grade",
+      subject: "Subject",
+      level: "Level",
+      count: "Questions",
+      allLevels: "All levels",
+      all: "All",
+      available: "{n} questions available",
+      none: "No questions for this choice, try another subject or level.",
+      begin: "Start now",
+      time: "Time",
+      score: "Score",
+      quit: "End",
+      next: "Next",
+      last: "Result",
+      done: "Round complete",
+      again: "Same quiz again",
+      change: "Another quiz",
+      reviewEyebrow: "Review",
+      reviewTitle: "Questions you got wrong",
+      back: "Back",
+      footNote: "the web edition of the Quizenza project",
+      resumeTitle: "You have an unfinished quiz",
+      resumeText: "{subject} · question {at} of {total}",
+      resume: "Resume quiz",
+      discard: "Start over",
+      correct: "Correct",
+      wrong: "Wrong",
+      timedOut: "Time is up for this question",
+      correctAnswer: "Correct answer",
+      yourAnswer: "Your answer",
+      noAnswer: "No answer chosen",
+      explain: "Why",
+      statCorrect: "Correct",
+      statWrong: "Wrong",
+      statTime: "Total time",
+      statAvg: "Per question",
+      perfect: "Full marks, well done!",
+      great: "Great score, almost perfect.",
+      good: "Good score. Review the mistakes and it will improve fast.",
+      low: "Needs review. Read the explanation, then try again.",
+      scoreOf: "{a} of {b}",
+      seconds: "s",
+      reviewCount: "Review mistakes ({n})",
+      nothingWrong: "Nothing to review.",
+      storageFull: "Could not save on this device.",
+      language: "Language",
+      theme: "Theme",
+      loading: "Loading…",
+    },
+  };
+
+  QZ.lang = function () {
+    return QZ.state.settings.lang === "en" ? "en" : "ar";
+  };
+
+  QZ.t = function (key, vars) {
+    const table = TEXT[QZ.lang()] || TEXT.ar;
+    let out = table[key] !== undefined ? table[key] : TEXT.ar[key];
+    if (out === undefined) out = key;
+    if (vars) {
+      for (const name of Object.keys(vars)) out = out.split("{" + name + "}").join(vars[name]);
+    }
+    return out;
+  };
+
+  // Text in the visitor's language with a fallback to the other one.
+  QZ.pick = function (pair) {
+    if (!pair) return "";
+    const first = QZ.lang();
+    const second = first === "ar" ? "en" : "ar";
+    return pair[first] || pair[second] || "";
+  };
+
+  QZ.setLang = function (lang) {
+    QZ.state.settings.lang = lang === "en" ? "en" : "ar";
+    QZ.save();
+    paint();
+    QZ.refresh();
+  };
+
+  // Put the chosen language on the page and swap every label carrying data-t.
+  function paint() {
+    const lang = QZ.lang();
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.title = lang === "ar" ? "Quizenza — اختبارات تفاعلية" : "Quizenza — interactive quizzes";
+    document.querySelectorAll("[data-t]").forEach((element) => {
+      element.textContent = QZ.t(element.dataset.t);
+    });
+    const langButton = document.getElementById("lang");
+    if (langButton) langButton.textContent = lang === "ar" ? "EN" : "ع";
+    buildNav();
+  }
+
+  // The top bar links, rebuilt whenever the language changes.
+  function buildNav() {
+    const nav = document.getElementById("nav");
+    if (!nav) return;
+    nav.innerHTML =
+      '<a href="#/home" data-nav="home">' + QZ.t("navHome") + "</a>" +
+      '<a href="#/setup" data-nav="setup">' + QZ.t("navStart") + "</a>";
+  }
+  QZ.paint = paint;
+
+  // ---------------------------------------------------------------- helpers
+
+  QZ.esc = function (value) {
+    return String(value === undefined || value === null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  };
+
+  QZ.shuffle = function (list) {
+    const copy = list.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const swap = copy[i];
+      copy[i] = copy[j];
+      copy[j] = swap;
+    }
+    return copy;
+  };
+
+  QZ.fmtDate = function (iso) {
+    const date = new Date(iso);
+    if (isNaN(date.getTime())) return "";
+    return new Intl.DateTimeFormat(QZ.lang() === "ar" ? "ar-EG" : "en-GB", {
+      dateStyle: "medium",
+      timeStyle: "short",
+    }).format(date);
+  };
+
+  QZ.fmtDuration = function (seconds) {
+    const total = Math.max(0, Math.round(seconds || 0));
+    const minutes = Math.floor(total / 60);
+    const rest = total % 60;
+    const restText = rest < 10 ? "0" + rest : String(rest);
+    return minutes + ":" + restText;
+  };
+
+  QZ.toast = function (message) {
+    let box = document.getElementById("toast");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "toast";
+      box.className = "toast";
+      document.body.appendChild(box);
+    }
+    box.textContent = message;
+    box.classList.add("on");
+    clearTimeout(box.timer);
+    box.timer = setTimeout(() => box.classList.remove("on"), 2600);
+  };
+
+  // ------------------------------------------------------------------- bank
+
+  QZ.bank = null;
+
+  QZ.loadBank = async function () {
+    let bank = null;
+    try {
+      const response = await fetch("bank.json", { cache: "no-store" });
+      if (response.ok) bank = await response.json();
+    } catch (error) {
+      bank = null;
+    }
+    if (!bank || !Array.isArray(bank.questions)) bank = window.QZ_BANK;
+    QZ.bank = bank;
+  };
+
+  // The questions of the bank plus anything a teacher added on this device.
+  QZ.allQuestions = function () {
+    const base = QZ.bank ? QZ.bank.questions : [];
+    return base.concat(QZ.state.custom || []);
+  };
+
+  QZ.questionById = function (id) {
+    return QZ.allQuestions().find((question) => question.id === id) || null;
+  };
+
+  QZ.label = function (list, id) {
+    const item = (list || []).find((entry) => entry.id === id);
+    if (!item) return id || "";
+    return QZ.lang() === "ar" ? item.ar || item.en : item.en || item.ar;
+  };
+
+  QZ.filterQuestions = function (setup) {
+    return QZ.allQuestions().filter((question) => {
+      const grades = question.grades || [];
+      if (grades.length && grades.indexOf(setup.grade) === -1) return false;
+      if (setup.subject && question.subject !== setup.subject) return false;
+      if (setup.level && setup.level !== "all" && question.level !== setup.level) return false;
+      return true;
+    });
+  };
+
+  // ----------------------------------------------------------------- router
+
+  const views = {};
+  QZ.views = views;
+  let current = null;
+
+  QZ.register = function (name, options) {
+    views[name] = options || {};
+  };
+
+  QZ.go = function (name) {
+    if (location.hash === "#/" + name) {
+      show(name);
+      return;
+    }
+    location.hash = "#/" + name;
+  };
+
+  function show(name) {
+    const view = views[name] ? name : "home";
+    document.querySelectorAll("[data-view]").forEach((section) => {
+      section.hidden = section.dataset.view !== view;
+    });
+    current = view;
+    const options = views[view] || {};
+    if (typeof options.render === "function") options.render();
+    document.querySelectorAll("[data-nav]").forEach((link) => {
+      link.classList.toggle("on", link.dataset.nav === view);
+    });
+    window.scrollTo({ top: 0, behavior: "instant" in document.documentElement.style ? "instant" : "auto" });
+  }
+
+  QZ.show = show;
+  QZ.current = function () {
+    return current;
+  };
+
+  // Re-render the view on screen, for a language change or new data.
+  QZ.refresh = function () {
+    if (current) show(current);
+  };
+
+  function route() {
+    const name = (location.hash || "").replace(/^#\/?/, "") || "home";
+    show(name);
+  }
+
+  // ------------------------------------------------------------------- init
+
+  QZ.init = async function () {
+    await QZ.loadBank();
+    paint();
+    window.addEventListener("hashchange", route);
+    const langButton = document.getElementById("lang");
+    if (langButton) {
+      langButton.addEventListener("click", () => {
+        QZ.setLang(QZ.lang() === "ar" ? "en" : "ar");
+        route();
+      });
+    }
+    route();
+  };
+
+  document.addEventListener("DOMContentLoaded", QZ.init);
+})();

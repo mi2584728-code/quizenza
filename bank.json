@@ -1,0 +1,2545 @@
+{
+ "version": 2,
+ "grades": [
+  {
+   "id": "p1",
+   "ar": "الأول الإعدادي",
+   "en": "Prep 1"
+  },
+  {
+   "id": "p2",
+   "ar": "الثاني الإعدادي",
+   "en": "Prep 2"
+  },
+  {
+   "id": "p3",
+   "ar": "الثالث الإعدادي",
+   "en": "Prep 3"
+  },
+  {
+   "id": "s1",
+   "ar": "الأول الثانوي",
+   "en": "Sec 1"
+  },
+  {
+   "id": "s2",
+   "ar": "الثاني الثانوي",
+   "en": "Sec 2"
+  },
+  {
+   "id": "s3",
+   "ar": "الثالث الثانوي",
+   "en": "Sec 3"
+  },
+  {
+   "id": "uni",
+   "ar": "جامعة",
+   "en": "University"
+  }
+ ],
+ "subjects": [
+  {
+   "id": "java",
+   "ar": "برمجة جافا",
+   "en": "Java programming"
+  },
+  {
+   "id": "sql",
+   "ar": "قواعد البيانات",
+   "en": "Databases"
+  },
+  {
+   "id": "math",
+   "ar": "رياضيات",
+   "en": "Math"
+  },
+  {
+   "id": "science",
+   "ar": "علوم",
+   "en": "Science"
+  },
+  {
+   "id": "arabic",
+   "ar": "لغة عربية",
+   "en": "Arabic"
+  },
+  {
+   "id": "english",
+   "ar": "لغة إنجليزية",
+   "en": "English"
+  }
+ ],
+ "levels": [
+  {
+   "id": "easy",
+   "ar": "سهل",
+   "en": "Easy"
+  },
+  {
+   "id": "medium",
+   "ar": "متوسط",
+   "en": "Medium"
+  },
+  {
+   "id": "hard",
+   "ar": "صعب",
+   "en": "Hard"
+  }
+ ],
+ "questions": [
+  {
+   "id": "j01",
+   "subject": "java",
+   "level": "easy",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 0,
+   "ar": {
+    "q": "أي كلمة مفتاحية تُستخدم لإنشاء صنف في جافا؟",
+    "options": [
+     "class",
+     "new",
+     "struct",
+     "object"
+    ],
+    "why": "الصنف يُعرَّف بالكلمة class، وnew تُستخدم لإنشاء كائن منه."
+   },
+   "en": {
+    "q": "Which keyword is used to create a class in Java?",
+    "options": [
+     "class",
+     "new",
+     "struct",
+     "object"
+    ],
+    "why": "A class is declared with class; new creates an object of it."
+   }
+  },
+  {
+   "id": "j02",
+   "subject": "java",
+   "level": "easy",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "أي دالة تُعد نقطة بداية تنفيذ برنامج جافا؟",
+    "options": [
+     "start()",
+     "main()",
+     "run()",
+     "init()"
+    ],
+    "why": "التنفيذ يبدأ من الدالة main."
+   },
+   "en": {
+    "q": "Which method is the entry point of a Java program?",
+    "options": [
+     "start()",
+     "main()",
+     "run()",
+     "init()"
+    ],
+    "why": "Execution starts at main."
+   }
+  },
+  {
+   "id": "j03",
+   "subject": "java",
+   "level": "easy",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 2,
+   "ar": {
+    "q": "أي نوع بيانات يخزّن الأعداد الصحيحة؟",
+    "options": [
+     "String",
+     "boolean",
+     "int",
+     "double"
+    ],
+    "why": "int يخزّن الأعداد الصحيحة، أما double فللأعداد العشرية."
+   },
+   "en": {
+    "q": "Which data type stores whole numbers?",
+    "options": [
+     "String",
+     "boolean",
+     "int",
+     "double"
+    ],
+    "why": "int holds whole numbers; double holds decimals."
+   }
+  },
+  {
+   "id": "j04",
+   "subject": "java",
+   "level": "easy",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "أي كلمة مفتاحية تُستخدم للوراثة من صنف؟",
+    "options": [
+     "implements",
+     "extends",
+     "inherits",
+     "super"
+    ],
+    "why": "extends للوراثة بين الأصناف، وimplements للواجهات."
+   },
+   "en": {
+    "q": "Which keyword is used to inherit from a class?",
+    "options": [
+     "implements",
+     "extends",
+     "inherits",
+     "super"
+    ],
+    "why": "extends is used for class inheritance; implements is for interfaces."
+   }
+  },
+  {
+   "id": "j05",
+   "subject": "java",
+   "level": "easy",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 3,
+   "ar": {
+    "q": "ما حجم النوع int في جافا؟",
+    "options": [
+     "8 bits",
+     "16 bits",
+     "64 bits",
+     "32 bits"
+    ],
+    "why": "int يشغل 32 بت."
+   },
+   "en": {
+    "q": "What is the size of an int in Java?",
+    "options": [
+     "8 bits",
+     "16 bits",
+     "64 bits",
+     "32 bits"
+    ],
+    "why": "An int is 32 bits."
+   }
+  },
+  {
+   "id": "j06",
+   "subject": "java",
+   "level": "easy",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 0,
+   "ar": {
+    "q": "أي حلقة تُنفَّذ مرة واحدة على الأقل؟",
+    "options": [
+     "do-while",
+     "for",
+     "while",
+     "foreach"
+    ],
+    "why": "do-while تفحص الشرط بعد التنفيذ، فتُنفَّذ مرة على الأقل."
+   },
+   "en": {
+    "q": "Which loop runs at least once?",
+    "options": [
+     "do-while",
+     "for",
+     "while",
+     "foreach"
+    ],
+    "why": "do-while checks the condition after the body, so it runs once at least."
+   }
+  },
+  {
+   "id": "j07",
+   "subject": "java",
+   "level": "easy",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "أي كلمة مفتاحية تمنع تغيير قيمة المتغير؟",
+    "options": [
+     "static",
+     "final",
+     "const",
+     "private"
+    ],
+    "why": "final تجعل القيمة ثابتة بعد التعيين."
+   },
+   "en": {
+    "q": "Which keyword prevents a variable from changing?",
+    "options": [
+     "static",
+     "final",
+     "const",
+     "private"
+    ],
+    "why": "final makes the value fixed after assignment."
+   }
+  },
+  {
+   "id": "j08",
+   "subject": "java",
+   "level": "medium",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 2,
+   "ar": {
+    "q": "أي حزمة تحتوي على أصناف Swing؟",
+    "options": [
+     "java.awt.event",
+     "java.sql",
+     "javax.swing",
+     "java.util"
+    ],
+    "why": "أصناف Swing مثل JFrame وJButton توجد في javax.swing."
+   },
+   "en": {
+    "q": "Which package contains Swing classes?",
+    "options": [
+     "java.awt.event",
+     "java.sql",
+     "javax.swing",
+     "java.util"
+    ],
+    "why": "Swing classes such as JFrame and JButton live in javax.swing."
+   }
+  },
+  {
+   "id": "j09",
+   "subject": "java",
+   "level": "medium",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "ماذا يعني الاختصار JDBC؟",
+    "options": [
+     "Java Data Base Control",
+     "Java Database Connectivity",
+     "Java Document Builder Class",
+     "Joint Database Connector"
+    ],
+    "why": "JDBC تعني Java Database Connectivity وهي وسيلة الاتصال بقواعد البيانات."
+   },
+   "en": {
+    "q": "What does JDBC stand for?",
+    "options": [
+     "Java Data Base Control",
+     "Java Database Connectivity",
+     "Java Document Builder Class",
+     "Joint Database Connector"
+    ],
+    "why": "Java Database Connectivity, the standard way Java talks to databases."
+   }
+  },
+  {
+   "id": "j10",
+   "subject": "java",
+   "level": "medium",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 2,
+   "ar": {
+    "q": "أي كلمة مفتاحية في SQL تدمج صفوفاً من جدولين؟",
+    "options": [
+     "MERGE",
+     "UNION ALL",
+     "JOIN",
+     "GROUP"
+    ],
+    "why": "JOIN يدمج صفوف جدولين حسب شرط ارتباط."
+   },
+   "en": {
+    "q": "Which SQL keyword combines rows from two tables?",
+    "options": [
+     "MERGE",
+     "UNION ALL",
+     "JOIN",
+     "GROUP"
+    ],
+    "why": "JOIN combines rows from two tables on a join condition."
+   }
+  },
+  {
+   "id": "j11",
+   "subject": "java",
+   "level": "medium",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "ما وظيفة الكلمة new في جافا؟",
+    "options": [
+     "تحذف كائناً من الذاكرة",
+     "تنشئ كائناً جديداً في الذاكرة",
+     "تستدعي دالة ثابتة",
+     "تعرف متغيراً محلياً"
+    ],
+    "why": "new تحجز ذاكرة وتستدعي الباني لإنشاء الكائن."
+   },
+   "en": {
+    "q": "What does the new keyword do?",
+    "options": [
+     "Deletes an object from memory",
+     "Creates a new object in memory",
+     "Calls a static method",
+     "Declares a local variable"
+    ],
+    "why": "new allocates memory and calls the constructor."
+   }
+  },
+  {
+   "id": "j12",
+   "subject": "java",
+   "level": "medium",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 3,
+   "ar": {
+    "q": "أي مما يلي ليس نوعاً أولياً (primitive) في جافا؟",
+    "options": [
+     "char",
+     "boolean",
+     "double",
+     "String"
+    ],
+    "why": "String صنف وليس نوعاً أولياً."
+   },
+   "en": {
+    "q": "Which of these is not a primitive type in Java?",
+    "options": [
+     "char",
+     "boolean",
+     "double",
+     "String"
+    ],
+    "why": "String is a class, not a primitive."
+   }
+  },
+  {
+   "id": "j13",
+   "subject": "java",
+   "level": "hard",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 0,
+   "ar": {
+    "q": "أي مجموعة تحفظ ترتيب الإضافة وتسمح بالتكرار؟",
+    "options": [
+     "ArrayList",
+     "HashSet",
+     "TreeSet",
+     "HashMap"
+    ],
+    "why": "ArrayList تحفظ الترتيب وتسمح بالعناصر المكررة."
+   },
+   "en": {
+    "q": "Which collection keeps insertion order and allows duplicates?",
+    "options": [
+     "ArrayList",
+     "HashSet",
+     "TreeSet",
+     "HashMap"
+    ],
+    "why": "ArrayList keeps insertion order and allows duplicates."
+   }
+  },
+  {
+   "id": "j14",
+   "subject": "java",
+   "level": "hard",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 2,
+   "ar": {
+    "q": "ماذا تعني static للدالة؟",
+    "options": [
+     "لا ترجع قيمة",
+     "لا تستقبل معاملات",
+     "تنتمي للصنف ولا تحتاج كائناً",
+     "لا يمكن استدعاؤها مرتين"
+    ],
+    "why": "الدالة الثابتة تُستدعى باسم الصنف دون إنشاء كائن."
+   },
+   "en": {
+    "q": "What does static mean for a method?",
+    "options": [
+     "It returns nothing",
+     "It takes no parameters",
+     "It belongs to the class and needs no object",
+     "It cannot be called twice"
+    ],
+    "why": "A static method is called on the class without creating an object."
+   }
+  },
+  {
+   "id": "j15",
+   "subject": "java",
+   "level": "hard",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "أي جزء يُنفَّذ دائماً في معالجة الاستثناءات؟",
+    "options": [
+     "try",
+     "finally",
+     "throw",
+     "catch"
+    ],
+    "why": "finally تُنفَّذ سواء حدث استثناء أو لا."
+   },
+   "en": {
+    "q": "Which block always runs in exception handling?",
+    "options": [
+     "try",
+     "finally",
+     "throw",
+     "catch"
+    ],
+    "why": "finally runs whether or not an exception was thrown."
+   }
+  },
+  {
+   "id": "j16",
+   "subject": "java",
+   "level": "hard",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 3,
+   "ar": {
+    "q": "دوال الواجهة (interface) قبل جافا 8 تكون ضمنياً:",
+    "options": [
+     "private",
+     "protected",
+     "static",
+     "public abstract"
+    ],
+    "why": "دوال الواجهة ضمنياً public وabstract."
+   },
+   "en": {
+    "q": "Before Java 8, interface methods are implicitly:",
+    "options": [
+     "private",
+     "protected",
+     "static",
+     "public abstract"
+    ],
+    "why": "Interface methods are implicitly public and abstract."
+   }
+  },
+  {
+   "id": "s01",
+   "subject": "sql",
+   "level": "easy",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 0,
+   "ar": {
+    "q": "أي أمر يُستخدم لاسترجاع البيانات من جدول؟",
+    "options": [
+     "SELECT",
+     "UPDATE",
+     "INSERT",
+     "DELETE"
+    ],
+    "why": "SELECT للقراءة، والباقي للتعديل."
+   },
+   "en": {
+    "q": "Which statement retrieves data from a table?",
+    "options": [
+     "SELECT",
+     "UPDATE",
+     "INSERT",
+     "DELETE"
+    ],
+    "why": "SELECT reads data; the others change it."
+   }
+  },
+  {
+   "id": "s02",
+   "subject": "sql",
+   "level": "easy",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 2,
+   "ar": {
+    "q": "أي جملة تُستخدم لتصفية الصفوف بشرط؟",
+    "options": [
+     "ORDER BY",
+     "GROUP BY",
+     "WHERE",
+     "LIMIT"
+    ],
+    "why": "WHERE تضع شرطاً على الصفوف."
+   },
+   "en": {
+    "q": "Which clause filters rows by a condition?",
+    "options": [
+     "ORDER BY",
+     "GROUP BY",
+     "WHERE",
+     "LIMIT"
+    ],
+    "why": "WHERE applies a condition to rows."
+   }
+  },
+  {
+   "id": "s03",
+   "subject": "sql",
+   "level": "easy",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "ماذا يضمن المفتاح الأساسي PRIMARY KEY؟",
+    "options": [
+     "ترتيب الصفوف",
+     "تفرد كل صف وعدم تكراره",
+     "ربط جدولين",
+     "حذف الصفوف المكررة"
+    ],
+    "why": "المفتاح الأساسي فريد وغير فارغ."
+   },
+   "en": {
+    "q": "What does a PRIMARY KEY guarantee?",
+    "options": [
+     "Row order",
+     "Each row is unique and not null",
+     "Links two tables",
+     "Deletes duplicate rows"
+    ],
+    "why": "A primary key is unique and never null."
+   }
+  },
+  {
+   "id": "s04",
+   "subject": "sql",
+   "level": "medium",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 3,
+   "ar": {
+    "q": "أي دالة تُستخدم لعدّ الصفوف؟",
+    "options": [
+     "SUM",
+     "AVG",
+     "MAX",
+     "COUNT"
+    ],
+    "why": "COUNT تعدّ الصفوف."
+   },
+   "en": {
+    "q": "Which function counts rows?",
+    "options": [
+     "SUM",
+     "AVG",
+     "MAX",
+     "COUNT"
+    ],
+    "why": "COUNT counts rows."
+   }
+  },
+  {
+   "id": "s05",
+   "subject": "sql",
+   "level": "medium",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 0,
+   "ar": {
+    "q": "أي نوع ربط يُرجع كل صفوف الجدول الأيسر حتى لو لم يوجد تطابق؟",
+    "options": [
+     "LEFT JOIN",
+     "INNER JOIN",
+     "CROSS JOIN",
+     "SELF JOIN"
+    ],
+    "why": "LEFT JOIN يحفظ صفوف الجدول الأيسر كلها."
+   },
+   "en": {
+    "q": "Which join returns all rows of the left table even without a match?",
+    "options": [
+     "LEFT JOIN",
+     "INNER JOIN",
+     "CROSS JOIN",
+     "SELF JOIN"
+    ],
+    "why": "LEFT JOIN keeps every left-table row."
+   }
+  },
+  {
+   "id": "s06",
+   "subject": "sql",
+   "level": "medium",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 2,
+   "ar": {
+    "q": "أي جملة تُرتب النتيجة؟",
+    "options": [
+     "WHERE",
+     "HAVING",
+     "ORDER BY",
+     "GROUP BY"
+    ],
+    "why": "ORDER BY ترتب النتيجة تصاعدياً أو تنازلياً."
+   },
+   "en": {
+    "q": "Which clause sorts the result?",
+    "options": [
+     "WHERE",
+     "HAVING",
+     "ORDER BY",
+     "GROUP BY"
+    ],
+    "why": "ORDER BY sorts ascending or descending."
+   }
+  },
+  {
+   "id": "s07",
+   "subject": "sql",
+   "level": "medium",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "أي أمر ينشئ جدولاً جديداً؟",
+    "options": [
+     "INSERT INTO",
+     "CREATE TABLE",
+     "ALTER TABLE",
+     "DROP TABLE"
+    ],
+    "why": "CREATE TABLE تنشئ الجدول."
+   },
+   "en": {
+    "q": "Which statement creates a new table?",
+    "options": [
+     "INSERT INTO",
+     "CREATE TABLE",
+     "ALTER TABLE",
+     "DROP TABLE"
+    ],
+    "why": "CREATE TABLE creates the table."
+   }
+  },
+  {
+   "id": "s08",
+   "subject": "sql",
+   "level": "hard",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 2,
+   "ar": {
+    "q": "أي جملة تضع شرطاً على المجموعات بعد GROUP BY؟",
+    "options": [
+     "WHERE",
+     "ORDER BY",
+     "HAVING",
+     "LIMIT"
+    ],
+    "why": "HAVING تفلتر المجموعات، وWHERE تفلتر الصفوف قبل التجميع."
+   },
+   "en": {
+    "q": "Which clause filters groups after GROUP BY?",
+    "options": [
+     "WHERE",
+     "ORDER BY",
+     "HAVING",
+     "LIMIT"
+    ],
+    "why": "HAVING filters groups; WHERE filters rows before grouping."
+   }
+  },
+  {
+   "id": "s09",
+   "subject": "sql",
+   "level": "hard",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 0,
+   "ar": {
+    "q": "ما الفرق بين DELETE وTRUNCATE؟",
+    "options": [
+     "DELETE تحذف صفوفاً بشروط وTRUNCATE تفرغ الجدول كله",
+     "لا فرق بينهما",
+     "TRUNCATE تحذف الجدول نفسه",
+     "DELETE لا تعمل إلا مع WHERE"
+    ],
+    "why": "TRUNCATE تفرغ الجدول سريعاً، وDELETE يمكن تحديد صفوفها."
+   },
+   "en": {
+    "q": "What is the difference between DELETE and TRUNCATE?",
+    "options": [
+     "DELETE removes rows by condition; TRUNCATE empties the whole table",
+     "There is none",
+     "TRUNCATE drops the table itself",
+     "DELETE only works with WHERE"
+    ],
+    "why": "TRUNCATE empties the table fast; DELETE can target rows."
+   }
+  },
+  {
+   "id": "s10",
+   "subject": "sql",
+   "level": "hard",
+   "grades": [
+    "s3",
+    "uni"
+   ],
+   "correct": 3,
+   "ar": {
+    "q": "ماذا يضمن المفتاح الأجنبي FOREIGN KEY؟",
+    "options": [
+     "تفرد الصفوف",
+     "سرعة البحث",
+     "ترتيب الأعمدة",
+     "سلامة الربط بين الجداول"
+    ],
+    "why": "المفتاح الأجنبي يمنع قيمة غير موجودة في الجدول المرتبط."
+   },
+   "en": {
+    "q": "What does a FOREIGN KEY enforce?",
+    "options": [
+     "Row uniqueness",
+     "Faster search",
+     "Column order",
+     "Referential integrity between tables"
+    ],
+    "why": "It rejects values that do not exist in the referenced table."
+   }
+  },
+  {
+   "id": "m01",
+   "subject": "math",
+   "level": "easy",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 2,
+   "ar": {
+    "q": "كم يساوي ٧ × ٨؟",
+    "options": [
+     "48",
+     "54",
+     "56",
+     "64"
+    ],
+    "why": "٧ × ٨ = ٥٦."
+   },
+   "en": {
+    "q": "What is 7 × 8?",
+    "options": [
+     "48",
+     "54",
+     "56",
+     "64"
+    ],
+    "why": "7 × 8 = 56."
+   }
+  },
+  {
+   "id": "m02",
+   "subject": "math",
+   "level": "easy",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "محيط مربع طول ضلعه ٥ سم يساوي:",
+    "options": [
+     "10 سم",
+     "20 سم",
+     "25 سم",
+     "15 سم"
+    ],
+    "why": "المحيط = ٤ × ٥ = ٢٠ سم."
+   },
+   "en": {
+    "q": "The perimeter of a square with side 5 cm is:",
+    "options": [
+     "10 cm",
+     "20 cm",
+     "25 cm",
+     "15 cm"
+    ],
+    "why": "Perimeter = 4 × 5 = 20 cm."
+   }
+  },
+  {
+   "id": "m03",
+   "subject": "math",
+   "level": "easy",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 3,
+   "ar": {
+    "q": "ناتج ١/٢ + ١/٤ يساوي:",
+    "options": [
+     "١/٦",
+     "٢/٦",
+     "١/٨",
+     "٣/٤"
+    ],
+    "why": "١/٢ = ٢/٤، ومجموعها مع ١/٤ = ٣/٤."
+   },
+   "en": {
+    "q": "1/2 + 1/4 equals:",
+    "options": [
+     "1/6",
+     "2/6",
+     "1/8",
+     "3/4"
+    ],
+    "why": "1/2 = 2/4, plus 1/4 gives 3/4."
+   }
+  },
+  {
+   "id": "m04",
+   "subject": "math",
+   "level": "medium",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 0,
+   "ar": {
+    "q": "مساحة مثلث قاعدته ١٠ سم وارتفاعه ٦ سم:",
+    "options": [
+     "30 سم²",
+     "60 سم²",
+     "16 سم²",
+     "36 سم²"
+    ],
+    "why": "المساحة = ½ × ١٠ × ٦ = ٣٠ سم²."
+   },
+   "en": {
+    "q": "Area of a triangle with base 10 cm and height 6 cm:",
+    "options": [
+     "30 cm²",
+     "60 cm²",
+     "16 cm²",
+     "36 cm²"
+    ],
+    "why": "Area = ½ × 10 × 6 = 30 cm²."
+   }
+  },
+  {
+   "id": "m05",
+   "subject": "math",
+   "level": "medium",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "حل المعادلة ٢س + ٥ = ١٣ هو:",
+    "options": [
+     "س = ٣",
+     "س = ٤",
+     "س = ٥",
+     "س = ٩"
+    ],
+    "why": "٢س = ٨ إذن س = ٤."
+   },
+   "en": {
+    "q": "Solve 2x + 5 = 13:",
+    "options": [
+     "x = 3",
+     "x = 4",
+     "x = 5",
+     "x = 9"
+    ],
+    "why": "2x = 8, so x = 4."
+   }
+  },
+  {
+   "id": "m06",
+   "subject": "math",
+   "level": "medium",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 2,
+   "ar": {
+    "q": "القاسم المشترك الأكبر للعددين ١٢ و١٨ هو:",
+    "options": [
+     "٢",
+     "٣",
+     "٦",
+     "٩"
+    ],
+    "why": "أكبر عدد يقسم الاثنين هو ٦."
+   },
+   "en": {
+    "q": "The greatest common divisor of 12 and 18 is:",
+    "options": [
+     "2",
+     "3",
+     "6",
+     "9"
+    ],
+    "why": "The largest number dividing both is 6."
+   }
+  },
+  {
+   "id": "m07",
+   "subject": "math",
+   "level": "hard",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 3,
+   "ar": {
+    "q": "ناتج (س + ٣)(س − ٣) يساوي:",
+    "options": [
+     "س² + ٩",
+     "س² − ٦س + ٩",
+     "س² + ٦س + ٩",
+     "س² − ٩"
+    ],
+    "why": "فرق بين مربعين: س² − ٩."
+   },
+   "en": {
+    "q": "(x + 3)(x − 3) equals:",
+    "options": [
+     "x² + 9",
+     "x² − 6x + 9",
+     "x² + 6x + 9",
+     "x² − 9"
+    ],
+    "why": "Difference of two squares: x² − 9."
+   }
+  },
+  {
+   "id": "m08",
+   "subject": "math",
+   "level": "hard",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "مجموع قياسات زوايا أي مثلث يساوي:",
+    "options": [
+     "٩٠°",
+     "١٨٠°",
+     "٢٧٠°",
+     "٣٦٠°"
+    ],
+    "why": "مجموع زوايا المثلث ١٨٠ درجة."
+   },
+   "en": {
+    "q": "The angles of any triangle add up to:",
+    "options": [
+     "90°",
+     "180°",
+     "270°",
+     "360°"
+    ],
+    "why": "Triangle angles sum to 180°."
+   }
+  },
+  {
+   "id": "m09",
+   "subject": "math",
+   "level": "easy",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 0,
+   "ar": {
+    "q": "مشتقة الدالة س² هي:",
+    "options": [
+     "٢س",
+     "س",
+     "س²",
+     "٢"
+    ],
+    "why": "مشتقة س² هي ٢س."
+   },
+   "en": {
+    "q": "The derivative of x² is:",
+    "options": [
+     "2x",
+     "x",
+     "x²",
+     "2"
+    ],
+    "why": "d/dx x² = 2x."
+   }
+  },
+  {
+   "id": "m10",
+   "subject": "math",
+   "level": "easy",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "قيمة جا ٣٠° تساوي:",
+    "options": [
+     "١",
+     "١/٢",
+     "√٣/٢",
+     "صفر"
+    ],
+    "why": "جا ٣٠° = ١/٢."
+   },
+   "en": {
+    "q": "sin 30° equals:",
+    "options": [
+     "1",
+     "1/2",
+     "√3/2",
+     "0"
+    ],
+    "why": "sin 30° = 1/2."
+   }
+  },
+  {
+   "id": "m11",
+   "subject": "math",
+   "level": "medium",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 2,
+   "ar": {
+    "q": "قيمة لو₂ ٨ تساوي:",
+    "options": [
+     "٢",
+     "٤",
+     "٣",
+     "٨"
+    ],
+    "why": "٢³ = ٨ إذن لو₂ ٨ = ٣."
+   },
+   "en": {
+    "q": "log₂ 8 equals:",
+    "options": [
+     "2",
+     "4",
+     "3",
+     "8"
+    ],
+    "why": "2³ = 8, so log₂ 8 = 3."
+   }
+  },
+  {
+   "id": "m12",
+   "subject": "math",
+   "level": "medium",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 3,
+   "ar": {
+    "q": "جذرا المعادلة س² − ٥س + ٦ = ٠ هما:",
+    "options": [
+     "١ و٦",
+     "−٢ و−٣",
+     "١ و٥",
+     "٢ و٣"
+    ],
+    "why": "مجموعهما ٥ وحاصل ضربهما ٦."
+   },
+   "en": {
+    "q": "The roots of x² − 5x + 6 = 0 are:",
+    "options": [
+     "1 and 6",
+     "−2 and −3",
+     "1 and 5",
+     "2 and 3"
+    ],
+    "why": "They add to 5 and multiply to 6."
+   }
+  },
+  {
+   "id": "m13",
+   "subject": "math",
+   "level": "medium",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "ميل المستقيم المار بالنقطتين (١، ٢) و(٣، ٦) يساوي:",
+    "options": [
+     "١",
+     "٢",
+     "٣",
+     "٤"
+    ],
+    "why": "الميل = (٦ − ٢) ÷ (٣ − ١) = ٢."
+   },
+   "en": {
+    "q": "Slope of the line through (1, 2) and (3, 6):",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "why": "Slope = (6 − 2) / (3 − 1) = 2."
+   }
+  },
+  {
+   "id": "m14",
+   "subject": "math",
+   "level": "hard",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 0,
+   "ar": {
+    "q": "تكامل ٢س بالنسبة إلى س يساوي:",
+    "options": [
+     "س² + ث",
+     "٢ + ث",
+     "٢س² + ث",
+     "س + ث"
+    ],
+    "why": "تكامل ٢س هو س² مضافاً إليه ثابت التكامل."
+   },
+   "en": {
+    "q": "∫ 2x dx equals:",
+    "options": [
+     "x² + c",
+     "2 + c",
+     "2x² + c",
+     "x + c"
+    ],
+    "why": "The integral of 2x is x² plus a constant."
+   }
+  },
+  {
+   "id": "m15",
+   "subject": "math",
+   "level": "hard",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 2,
+   "ar": {
+    "q": "قيمة نها (جا س)/س عندما س تقترب من الصفر:",
+    "options": [
+     "صفر",
+     "غير موجودة",
+     "١",
+     "∞"
+    ],
+    "why": "النهاية الشهيرة تساوي ١."
+   },
+   "en": {
+    "q": "The limit of (sin x)/x as x approaches 0 is:",
+    "options": [
+     "0",
+     "undefined",
+     "1",
+     "∞"
+    ],
+    "why": "The standard limit equals 1."
+   }
+  },
+  {
+   "id": "m16",
+   "subject": "math",
+   "level": "hard",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 3,
+   "ar": {
+    "q": "مجموع الأعداد من ١ إلى ١٠٠ يساوي:",
+    "options": [
+     "1000",
+     "1010",
+     "5000",
+     "5050"
+    ],
+    "why": "المجموع = ١٠٠ × ١٠١ ÷ ٢ = ٥٠٥٠."
+   },
+   "en": {
+    "q": "The sum of the numbers 1 to 100 is:",
+    "options": [
+     "1000",
+     "1010",
+     "5000",
+     "5050"
+    ],
+    "why": "100 × 101 / 2 = 5050."
+   }
+  },
+  {
+   "id": "sc01",
+   "subject": "science",
+   "level": "easy",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 0,
+   "ar": {
+    "q": "ما الذي يحتاجه النبات لعملية البناء الضوئي؟",
+    "options": [
+     "ضوء الشمس",
+     "الظلام",
+     "الملح",
+     "الرمل"
+    ],
+    "why": "البناء الضوئي يحتاج ضوء الشمس والماء وثاني أكسيد الكربون."
+   },
+   "en": {
+    "q": "What does a plant need for photosynthesis?",
+    "options": [
+     "Sunlight",
+     "Darkness",
+     "Salt",
+     "Sand"
+    ],
+    "why": "Photosynthesis needs sunlight, water and carbon dioxide."
+   }
+  },
+  {
+   "id": "sc02",
+   "subject": "science",
+   "level": "easy",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 2,
+   "ar": {
+    "q": "ما وحدة قياس القوة؟",
+    "options": [
+     "الجول",
+     "الواط",
+     "النيوتن",
+     "الأمبير"
+    ],
+    "why": "القوة تُقاس بالنيوتن."
+   },
+   "en": {
+    "q": "What is the unit of force?",
+    "options": [
+     "Joule",
+     "Watt",
+     "Newton",
+     "Ampere"
+    ],
+    "why": "Force is measured in newtons."
+   }
+  },
+  {
+   "id": "sc03",
+   "subject": "science",
+   "level": "easy",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "ما الصيغة الكيميائية للماء؟",
+    "options": [
+     "CO₂",
+     "H₂O",
+     "O₂",
+     "NaCl"
+    ],
+    "why": "الماء يتكون من ذرتي هيدروجين وذرة أكسجين."
+   },
+   "en": {
+    "q": "What is the chemical formula of water?",
+    "options": [
+     "CO₂",
+     "H₂O",
+     "O₂",
+     "NaCl"
+    ],
+    "why": "Water is two hydrogen atoms and one oxygen atom."
+   }
+  },
+  {
+   "id": "sc04",
+   "subject": "science",
+   "level": "medium",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 3,
+   "ar": {
+    "q": "أي جزء من النبات يمتص الماء من التربة؟",
+    "options": [
+     "الأوراق",
+     "الساق",
+     "الأزهار",
+     "الجذور"
+    ],
+    "why": "الجذور تمتص الماء والأملاح من التربة."
+   },
+   "en": {
+    "q": "Which part of a plant absorbs water from the soil?",
+    "options": [
+     "Leaves",
+     "Stem",
+     "Flowers",
+     "Roots"
+    ],
+    "why": "Roots absorb water and minerals from the soil."
+   }
+  },
+  {
+   "id": "sc05",
+   "subject": "science",
+   "level": "medium",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 0,
+   "ar": {
+    "q": "تحول بخار الماء إلى سائل يُسمى:",
+    "options": [
+     "التكاثف",
+     "التبخر",
+     "التجمد",
+     "الانصهار"
+    ],
+    "why": "التكاثف هو تحول الغاز إلى سائل."
+   },
+   "en": {
+    "q": "Changing water vapour into a liquid is called:",
+    "options": [
+     "Condensation",
+     "Evaporation",
+     "Freezing",
+     "Melting"
+    ],
+    "why": "Condensation turns a gas into a liquid."
+   }
+  },
+  {
+   "id": "sc06",
+   "subject": "science",
+   "level": "medium",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 2,
+   "ar": {
+    "q": "أي عضو يضخ الدم في الجسم؟",
+    "options": [
+     "الرئة",
+     "الكبد",
+     "القلب",
+     "المعدة"
+    ],
+    "why": "القلب هو مضخة الدم."
+   },
+   "en": {
+    "q": "Which organ pumps blood around the body?",
+    "options": [
+     "Lung",
+     "Liver",
+     "Heart",
+     "Stomach"
+    ],
+    "why": "The heart is the pump."
+   }
+  },
+  {
+   "id": "sc07",
+   "subject": "science",
+   "level": "hard",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "السرعة تُحسب بقسمة:",
+    "options": [
+     "الزمن على المسافة",
+     "المسافة على الزمن",
+     "المسافة على الكتلة",
+     "الكتلة على الزمن"
+    ],
+    "why": "السرعة = المسافة ÷ الزمن."
+   },
+   "en": {
+    "q": "Speed is calculated as:",
+    "options": [
+     "Time divided by distance",
+     "Distance divided by time",
+     "Distance divided by mass",
+     "Mass divided by time"
+    ],
+    "why": "Speed = distance / time."
+   }
+  },
+  {
+   "id": "sc08",
+   "subject": "science",
+   "level": "hard",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 3,
+   "ar": {
+    "q": "أي مما يلي موصل جيد للكهرباء؟",
+    "options": [
+     "الخشب",
+     "البلاستيك",
+     "المطاط",
+     "النحاس"
+    ],
+    "why": "النحاس معدن موصل جيد."
+   },
+   "en": {
+    "q": "Which of these is a good conductor of electricity?",
+    "options": [
+     "Wood",
+     "Plastic",
+     "Rubber",
+     "Copper"
+    ],
+    "why": "Copper is a good metal conductor."
+   }
+  },
+  {
+   "id": "sc09",
+   "subject": "science",
+   "level": "easy",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 0,
+   "ar": {
+    "q": "الرمز الكيميائي Fe يدل على:",
+    "options": [
+     "الحديد",
+     "الفضة",
+     "الفلور",
+     "الرصاص"
+    ],
+    "why": "Fe من كلمة Ferrum أي الحديد."
+   },
+   "en": {
+    "q": "The symbol Fe stands for:",
+    "options": [
+     "Iron",
+     "Silver",
+     "Fluorine",
+     "Lead"
+    ],
+    "why": "Fe comes from Ferrum, iron."
+   }
+  },
+  {
+   "id": "sc10",
+   "subject": "science",
+   "level": "medium",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 2,
+   "ar": {
+    "q": "قانون نيوتن الثاني يُعبر عنه بالعلاقة:",
+    "options": [
+     "القوة = الكتلة ÷ التسارع",
+     "الطاقة = الكتلة × السرعة",
+     "القوة = الكتلة × التسارع",
+     "السرعة = القوة × الزمن"
+    ],
+    "why": "ق = ك × ت."
+   },
+   "en": {
+    "q": "Newton's second law is written as:",
+    "options": [
+     "Force = mass / acceleration",
+     "Energy = mass × speed",
+     "Force = mass × acceleration",
+     "Speed = force × time"
+    ],
+    "why": "F = m × a."
+   }
+  },
+  {
+   "id": "sc11",
+   "subject": "science",
+   "level": "medium",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "أي عضية تُعد مركز إنتاج الطاقة في الخلية؟",
+    "options": [
+     "النواة",
+     "الميتوكوندريا",
+     "الرايبوسوم",
+     "الغشاء البلازمي"
+    ],
+    "why": "الميتوكوندريا تنتج الطاقة (ATP)."
+   },
+   "en": {
+    "q": "Which organelle is the cell's power house?",
+    "options": [
+     "Nucleus",
+     "Mitochondria",
+     "Ribosome",
+     "Cell membrane"
+    ],
+    "why": "Mitochondria produce ATP."
+   }
+  },
+  {
+   "id": "sc12",
+   "subject": "science",
+   "level": "medium",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 3,
+   "ar": {
+    "q": "المحلول الذي درجة حموضته pH أقل من ٧ يكون:",
+    "options": [
+     "قاعدياً",
+     "متعادلاً",
+     "ملحياً",
+     "حمضياً"
+    ],
+    "why": "pH أقل من ٧ يعني محلولاً حمضياً."
+   },
+   "en": {
+    "q": "A solution with pH below 7 is:",
+    "options": [
+     "Basic",
+     "Neutral",
+     "Saline",
+     "Acidic"
+    ],
+    "why": "pH below 7 means acidic."
+   }
+  },
+  {
+   "id": "sc13",
+   "subject": "science",
+   "level": "hard",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 0,
+   "ar": {
+    "q": "في الحمض النووي DNA يرتبط الأدينين مع:",
+    "options": [
+     "الثايمين",
+     "الجوانين",
+     "السيتوزين",
+     "اليوراسيل"
+    ],
+    "why": "A يرتبط بـ T وC يرتبط بـ G."
+   },
+   "en": {
+    "q": "In DNA, adenine pairs with:",
+    "options": [
+     "Thymine",
+     "Guanine",
+     "Cytosine",
+     "Uracil"
+    ],
+    "why": "A pairs with T, C pairs with G."
+   }
+  },
+  {
+   "id": "sc14",
+   "subject": "science",
+   "level": "hard",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 2,
+   "ar": {
+    "q": "ما وحدة قياس المقاومة الكهربائية؟",
+    "options": [
+     "الفولت",
+     "الأمبير",
+     "الأوم",
+     "الواط"
+    ],
+    "why": "المقاومة تُقاس بالأوم."
+   },
+   "en": {
+    "q": "What is the unit of electrical resistance?",
+    "options": [
+     "Volt",
+     "Ampere",
+     "Ohm",
+     "Watt"
+    ],
+    "why": "Resistance is measured in ohms."
+   }
+  },
+  {
+   "id": "ar01",
+   "subject": "arabic",
+   "level": "easy",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "مرادف كلمة \"سعيد\":",
+    "options": [
+     "حزين",
+     "فرحان",
+     "غاضب",
+     "متعب"
+    ],
+    "why": "السعيد هو الفرحان."
+   },
+   "en": {
+    "q": "A synonym of \"happy\" in Arabic is:",
+    "options": [
+     "Sad",
+     "Joyful",
+     "Angry",
+     "Tired"
+    ],
+    "why": "\"فرحان\" means joyful."
+   }
+  },
+  {
+   "id": "ar02",
+   "subject": "arabic",
+   "level": "easy",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 2,
+   "ar": {
+    "q": "جمع كلمة \"كتاب\":",
+    "options": [
+     "كاتب",
+     "مكتبة",
+     "كتب",
+     "مكتوب"
+    ],
+    "why": "جمع كتاب هو كتب."
+   },
+   "en": {
+    "q": "The plural of \"كتاب\" (book) is:",
+    "options": [
+     "كاتب",
+     "مكتبة",
+     "كتب",
+     "مكتوب"
+    ],
+    "why": "\"كتب\" is the plural of book."
+   }
+  },
+  {
+   "id": "ar03",
+   "subject": "arabic",
+   "level": "medium",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 0,
+   "ar": {
+    "q": "مفرد كلمة \"تلاميذ\":",
+    "options": [
+     "تلميذ",
+     "تلمذة",
+     "تالميذ",
+     "مُتعلِّم"
+    ],
+    "why": "مفرد تلاميذ هو تلميذ."
+   },
+   "en": {
+    "q": "The singular of \"تلاميذ\" (students) is:",
+    "options": [
+     "تلميذ",
+     "تلمذة",
+     "تالميذ",
+     "مُتعلِّم"
+    ],
+    "why": "One student is \"تلميذ\"."
+   }
+  },
+  {
+   "id": "ar04",
+   "subject": "arabic",
+   "level": "medium",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 3,
+   "ar": {
+    "q": "كلمة \"لكن\" نوعها:",
+    "options": [
+     "اسم",
+     "فعل",
+     "ضمير",
+     "حرف"
+    ],
+    "why": "لكن حرف استدراك."
+   },
+   "en": {
+    "q": "The word \"لكن\" (but) is a:",
+    "options": [
+     "Noun",
+     "Verb",
+     "Pronoun",
+     "Particle"
+    ],
+    "why": "\"لكن\" is a particle."
+   }
+  },
+  {
+   "id": "ar05",
+   "subject": "arabic",
+   "level": "medium",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "في جملة \"الطالب مجتهد\"، المبتدأ هو:",
+    "options": [
+     "مجتهد",
+     "الطالب",
+     "لا مبتدأ",
+     "ضمير مستتر"
+    ],
+    "why": "الطالب مبتدأ مرفوع، ومجتهد خبره."
+   },
+   "en": {
+    "q": "In \"الطالب مجتهد\", the subject (مبتدأ) is:",
+    "options": [
+     "مجتهد",
+     "الطالب",
+     "None",
+     "A hidden pronoun"
+    ],
+    "why": "\"الطالب\" is the subject and \"مجتهد\" the predicate."
+   }
+  },
+  {
+   "id": "ar06",
+   "subject": "arabic",
+   "level": "hard",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 2,
+   "ar": {
+    "q": "الفاعل في اللغة العربية يكون دائماً:",
+    "options": [
+     "منصوباً",
+     "مجروراً",
+     "مرفوعاً",
+     "مجزوماً"
+    ],
+    "why": "الفاعل مرفوع دائماً."
+   },
+   "en": {
+    "q": "In Arabic the doer (فاعل) is always:",
+    "options": [
+     "Accusative",
+     "Genitive",
+     "Nominative",
+     "Jussive"
+    ],
+    "why": "The فاعل is always nominative (مرفوع)."
+   }
+  },
+  {
+   "id": "ar07",
+   "subject": "arabic",
+   "level": "medium",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 0,
+   "ar": {
+    "q": "كلمة \"كتبَ\" نوعها:",
+    "options": [
+     "فعل ماضٍ",
+     "فعل مضارع",
+     "فعل أمر",
+     "اسم"
+    ],
+    "why": "كتبَ فعل ماضٍ مبني على الفتح."
+   },
+   "en": {
+    "q": "The word \"كتبَ\" is:",
+    "options": [
+     "Past tense verb",
+     "Present verb",
+     "Imperative verb",
+     "Noun"
+    ],
+    "why": "It is a past-tense verb."
+   }
+  },
+  {
+   "id": "ar08",
+   "subject": "arabic",
+   "level": "medium",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 3,
+   "ar": {
+    "q": "جمع كلمة \"مستشفى\":",
+    "options": [
+     "مستشفيات فقط",
+     "مشافي فقط",
+     "مستشفون",
+     "مشافي ومستشفيات"
+    ],
+    "why": "للكلمة جمعان: مشافي ومستشفيات."
+   },
+   "en": {
+    "q": "The plural of \"مستشفى\" (hospital) is:",
+    "options": [
+     "مستشفيات only",
+     "مشافي only",
+     "مستشفون",
+     "Both مشافي and مستشفيات"
+    ],
+    "why": "Both forms are correct plurals."
+   }
+  },
+  {
+   "id": "ar09",
+   "subject": "arabic",
+   "level": "medium",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "ضد كلمة \"الكرم\":",
+    "options": [
+     "الجود",
+     "البخل",
+     "السخاء",
+     "العطاء"
+    ],
+    "why": "ضد الكرم البخل."
+   },
+   "en": {
+    "q": "The opposite of \"الكرم\" (generosity) is:",
+    "options": [
+     "الجود",
+     "البخل",
+     "السخاء",
+     "العطاء"
+    ],
+    "why": "The opposite is stinginess (البخل)."
+   }
+  },
+  {
+   "id": "ar10",
+   "subject": "arabic",
+   "level": "hard",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 2,
+   "ar": {
+    "q": "كان وأخواتها:",
+    "options": [
+     "تنصب المبتدأ وترفع الخبر",
+     "ترفع المبتدأ والخبر",
+     "ترفع الاسم وتنصب الخبر",
+     "تجزم الفعل المضارع"
+    ],
+    "why": "كان ترفع الاسم وتنصب الخبر."
+   },
+   "en": {
+    "q": "\"كان\" and its sisters:",
+    "options": [
+     "Accuse the subject and nominate the predicate",
+     "Keep both nominative",
+     "Keep the subject nominative and make the predicate accusative",
+     "Make the verb jussive"
+    ],
+    "why": "\"كان\" keeps the subject nominative and puts the predicate in the accusative."
+   }
+  },
+  {
+   "id": "ar11",
+   "subject": "arabic",
+   "level": "hard",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 0,
+   "ar": {
+    "q": "اسم الفاعل من الفعل \"كتب\":",
+    "options": [
+     "كاتب",
+     "مكتوب",
+     "كتابة",
+     "مكتب"
+    ],
+    "why": "اسم الفاعل كاتب، والمفعول مكتوب."
+   },
+   "en": {
+    "q": "The active participle of \"كتب\" (to write) is:",
+    "options": [
+     "كاتب",
+     "مكتوب",
+     "كتابة",
+     "مكتب"
+    ],
+    "why": "\"كاتب\" is the doer, \"مكتوب\" the object."
+   }
+  },
+  {
+   "id": "ar12",
+   "subject": "arabic",
+   "level": "hard",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 3,
+   "ar": {
+    "q": "\"إنَّ\" حرف:",
+    "options": [
+     "جر",
+     "عطف",
+     "استفهام",
+     "توكيد ونصب"
+    ],
+    "why": "إنّ حرف توكيد ونصب تنصب الاسم وترفع الخبر."
+   },
+   "en": {
+    "q": "\"إنَّ\" is a particle of:",
+    "options": [
+     "Genitive",
+     "Conjunction",
+     "Questioning",
+     "Emphasis and accusation"
+    ],
+    "why": "It emphasises and puts the following noun in the accusative."
+   }
+  },
+  {
+   "id": "e01",
+   "subject": "english",
+   "level": "easy",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "ما جمع كلمة child؟",
+    "options": [
+     "childs",
+     "children",
+     "childes",
+     "child"
+    ],
+    "why": "جمع child هو children."
+   },
+   "en": {
+    "q": "What is the plural of \"child\"?",
+    "options": [
+     "childs",
+     "children",
+     "childes",
+     "child"
+    ],
+    "why": "\"children\" is the irregular plural."
+   }
+  },
+  {
+   "id": "e02",
+   "subject": "english",
+   "level": "easy",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 2,
+   "ar": {
+    "q": "الماضي من الفعل go هو:",
+    "options": [
+     "goed",
+     "gone",
+     "went",
+     "going"
+    ],
+    "why": "went هي صيغة الماضي."
+   },
+   "en": {
+    "q": "The past tense of \"go\" is:",
+    "options": [
+     "goed",
+     "gone",
+     "went",
+     "going"
+    ],
+    "why": "\"went\" is the past simple."
+   }
+  },
+  {
+   "id": "e03",
+   "subject": "english",
+   "level": "medium",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 0,
+   "ar": {
+    "q": "أكمل: She ___ to school every day.",
+    "options": [
+     "goes",
+     "go",
+     "going",
+     "gone"
+    ],
+    "why": "مع she في المضارع البسيط نضيف s."
+   },
+   "en": {
+    "q": "Complete: She ___ to school every day.",
+    "options": [
+     "goes",
+     "go",
+     "going",
+     "gone"
+    ],
+    "why": "Third person singular takes -es."
+   }
+  },
+  {
+   "id": "e04",
+   "subject": "english",
+   "level": "medium",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 3,
+   "ar": {
+    "q": "عكس كلمة expensive هو:",
+    "options": [
+     "big",
+     "rich",
+     "high",
+     "cheap"
+    ],
+    "why": "cheap تعني رخيص."
+   },
+   "en": {
+    "q": "The opposite of \"expensive\" is:",
+    "options": [
+     "big",
+     "rich",
+     "high",
+     "cheap"
+    ],
+    "why": "\"cheap\" means low in price."
+   }
+  },
+  {
+   "id": "e05",
+   "subject": "english",
+   "level": "medium",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 2,
+   "ar": {
+    "q": "أكمل: I have lived here ___ 2010.",
+    "options": [
+     "for",
+     "from",
+     "since",
+     "during"
+    ],
+    "why": "since تُستخدم مع نقطة زمنية محددة."
+   },
+   "en": {
+    "q": "Complete: I have lived here ___ 2010.",
+    "options": [
+     "for",
+     "from",
+     "since",
+     "during"
+    ],
+    "why": "\"since\" is used with a point in time."
+   }
+  },
+  {
+   "id": "e06",
+   "subject": "english",
+   "level": "hard",
+   "grades": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "صيغة المقارنة من good هي:",
+    "options": [
+     "gooder",
+     "better",
+     "best",
+     "more good"
+    ],
+    "why": "better هي المقارنة الشاذة لـ good."
+   },
+   "en": {
+    "q": "The comparative form of \"good\" is:",
+    "options": [
+     "gooder",
+     "better",
+     "best",
+     "more good"
+    ],
+    "why": "\"better\" is the irregular comparative."
+   }
+  },
+  {
+   "id": "e07",
+   "subject": "english",
+   "level": "medium",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 0,
+   "ar": {
+    "q": "المبني للمجهول لـ \"They built the house\":",
+    "options": [
+     "The house was built",
+     "The house is build",
+     "The house built",
+     "The house has build"
+    ],
+    "why": "الماضي البسيط في المجهول: was + التصريف الثالث."
+   },
+   "en": {
+    "q": "Passive of \"They built the house\":",
+    "options": [
+     "The house was built",
+     "The house is build",
+     "The house built",
+     "The house has build"
+    ],
+    "why": "Past simple passive is was + past participle."
+   }
+  },
+  {
+   "id": "e08",
+   "subject": "english",
+   "level": "medium",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 3,
+   "ar": {
+    "q": "أكمل: If I ___ rich, I would travel the world.",
+    "options": [
+     "am",
+     "will be",
+     "be",
+     "were"
+    ],
+    "why": "الشرط الثاني يستخدم were مع كل الضمائر."
+   },
+   "en": {
+    "q": "Complete: If I ___ rich, I would travel the world.",
+    "options": [
+     "am",
+     "will be",
+     "be",
+     "were"
+    ],
+    "why": "The second conditional uses \"were\" for all persons."
+   }
+  },
+  {
+   "id": "e09",
+   "subject": "english",
+   "level": "medium",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 1,
+   "ar": {
+    "q": "أكمل: He suggested ___ early.",
+    "options": [
+     "to leave",
+     "leaving",
+     "leave",
+     "left"
+    ],
+    "why": "suggest يأخذ الفعل + ing."
+   },
+   "en": {
+    "q": "Complete: He suggested ___ early.",
+    "options": [
+     "to leave",
+     "leaving",
+     "leave",
+     "left"
+    ],
+    "why": "\"suggest\" is followed by a gerund."
+   }
+  },
+  {
+   "id": "e10",
+   "subject": "english",
+   "level": "hard",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 2,
+   "ar": {
+    "q": "الكلام غير المباشر لـ He said: \"I am tired\":",
+    "options": [
+     "He said he is tired",
+     "He says he was tired",
+     "He said he was tired",
+     "He said I was tired"
+    ],
+    "why": "نرجع الزمن خطوة للخلف ونغير الضمير."
+   },
+   "en": {
+    "q": "Reported speech of He said: \"I am tired\":",
+    "options": [
+     "He said he is tired",
+     "He says he was tired",
+     "He said he was tired",
+     "He said I was tired"
+    ],
+    "why": "Backshift the tense and change the pronoun."
+   }
+  },
+  {
+   "id": "e11",
+   "subject": "english",
+   "level": "hard",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 0,
+   "ar": {
+    "q": "أكمل: Neither of them ___ ready.",
+    "options": [
+     "is",
+     "are",
+     "were",
+     "be"
+    ],
+    "why": "neither of them مفرد فنستخدم is."
+   },
+   "en": {
+    "q": "Complete: Neither of them ___ ready.",
+    "options": [
+     "is",
+     "are",
+     "were",
+     "be"
+    ],
+    "why": "\"Neither of\" takes a singular verb."
+   }
+  },
+  {
+   "id": "e12",
+   "subject": "english",
+   "level": "hard",
+   "grades": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "correct": 3,
+   "ar": {
+    "q": "الاسم من الفعل succeed هو:",
+    "options": [
+     "successful",
+     "successfully",
+     "succeeding",
+     "success"
+    ],
+    "why": "success هي الاسم."
+   },
+   "en": {
+    "q": "The noun form of \"succeed\" is:",
+    "options": [
+     "successful",
+     "successfully",
+     "succeeding",
+     "success"
+    ],
+    "why": "\"success\" is the noun."
+   }
+  }
+ ]
+}

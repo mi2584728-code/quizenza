@@ -1,45 +1,130 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quizenza</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quizenza — اختبارات تفاعلية</title>
+<meta name="theme-color" content="#050b1c">
+<meta name="description" content="Quizenza: منصة اختبارات تفاعلية للطلاب والمدرسين، تعمل في المتصفح وتحفظ نتائجك على جهازك.">
 <link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="card">
-  <header class="head">
-    <img class="mark" src="logo.svg" alt="Quizenza logo">
-    <p class="who">
-      <b>Quizenza</b>
-      <span data-t="sub">Ten questions on Java basics, Swing and SQL.</span>
-    </p>
-    <button id="lang" class="lang">العربية</button>
-  </header>
+<a class="skip" href="#app">تخطَّ إلى المحتوى</a>
 
-  <section id="quiz-screen">
-    <div class="meter">
-      <p class="count"><b id="number"></b><span class="of">/ <i id="total"></i></span></p>
-      <p class="chip"><span data-t="score">Score</span> <b id="score">0</b></p>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#/home">
+      <img class="mark" src="logo.svg" alt="">
+      <span class="brand-text"><b>Quizenza</b><i data-t="tagline"></i></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="القائمة"></nav>
+    <div class="tools">
+      <button class="pill" id="lang" type="button" aria-label="Change language">EN</button>
     </div>
-    <div class="bar"><i id="bar"></i></div>
-    <p class="topic"><span id="category"></span></p>
-    <p id="question-text"></p>
-    <div id="options"></div>
-    <p id="message"></p>
-    <div class="foot">
-      <button id="next">Next</button>
+  </div>
+</header>
+
+<main id="app" class="wrap">
+
+  <section class="view" data-view="home">
+    <div id="resume-slot"></div>
+    <div class="card hero">
+      <img class="hero-logo" src="logo.svg" alt="Quizenza">
+      <p class="eyebrow" data-t="heroEyebrow"></p>
+      <h1 data-t="heroTitle"></h1>
+      <p class="lead" data-t="heroLead"></p>
+      <div class="row">
+        <button class="btn wide" id="start-cta" type="button" data-t="start"></button>
+      </div>
+      <p class="hint" data-t="heroHint"></p>
     </div>
   </section>
 
-  <section id="result-screen" hidden>
-    <p class="done" data-t="done">Round complete</p>
-    <p id="result"></p>
-    <p id="saved"></p>
-    <button id="restart" data-t="restart">Restart</button>
+  <section class="view" data-view="setup" hidden>
+    <div class="card">
+      <p class="eyebrow" data-t="setupEyebrow"></p>
+      <h2 data-t="setupTitle"></h2>
+      <p class="hint" data-t="setupLead"></p>
+
+      <div class="field">
+        <h3 data-t="grade"></h3>
+        <div class="chips" id="grade-chips" role="group"></div>
+      </div>
+      <div class="field">
+        <h3 data-t="subject"></h3>
+        <div class="chips" id="subject-chips" role="group"></div>
+      </div>
+      <div class="field">
+        <h3 data-t="level"></h3>
+        <div class="chips" id="level-chips" role="group"></div>
+      </div>
+      <div class="field">
+        <h3 data-t="count"></h3>
+        <div class="chips" id="count-chips" role="group"></div>
+      </div>
+
+      <p class="avail" id="avail"></p>
+      <button class="btn wide" id="begin" type="button" data-t="begin"></button>
+    </div>
   </section>
+
+  <section class="view" data-view="quiz" hidden>
+    <div class="card quiz">
+      <div class="qtop">
+        <p class="topic" id="q-subject"></p>
+        <p class="chip timer" id="timer" hidden><span data-t="time"></span> <b id="timer-val">0:40</b></p>
+        <p class="chip score"><span data-t="score"></span> <b id="score">0</b></p>
+      </div>
+
+      <div class="progress">
+        <div class="bar"><i id="bar"></i></div>
+        <p class="pcount"><b id="number">1</b><span>/</span><span id="total">10</span></p>
+      </div>
+
+      <p id="question-text"></p>
+      <div id="options"></div>
+      <div id="explain" class="explain" hidden></div>
+
+      <div class="foot">
+        <button class="btn ghost" id="quit" type="button" data-t="quit"></button>
+        <button class="btn" id="next" type="button" disabled data-t="next"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" data-view="result" hidden>
+    <div class="card result">
+      <p class="done" data-t="done"></p>
+      <div class="ring" id="ring"><b id="pct">0%</b></div>
+      <p class="score-line" id="result-line"></p>
+      <p class="hint" id="result-msg"></p>
+      <ul class="stats" id="stats"></ul>
+      <div class="row">
+        <button class="btn" id="review-btn" type="button" hidden></button>
+        <button class="btn ghost" id="again" type="button" data-t="again"></button>
+        <button class="btn ghost" id="change" type="button" data-t="change"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" data-view="review" hidden>
+    <div class="card">
+      <p class="eyebrow" data-t="reviewEyebrow"></p>
+      <h2 data-t="reviewTitle"></h2>
+      <div id="review-list"></div>
+      <button class="btn wide" id="back-result" type="button" data-t="back"></button>
+    </div>
+  </section>
+
 </main>
-<script src="script.js"></script>
+
+<footer class="wrap foot">
+  <p><b>Quizenza</b> · <span data-t="footNote"></span></p>
+</footer>
+
+<script src="bank-fallback.js"></script>
+<script src="core.js"></script>
+<script src="app-quiz.js"></script>
 </body>
 </html>
