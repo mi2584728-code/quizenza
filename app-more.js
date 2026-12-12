@@ -137,6 +137,116 @@
     },
   });
 
+
+  // ------------------------------------------------------------ favourites
+
+  QZ.register("favourites", { render: renderFavourites });
+
+  function renderFavourites() {
+    const list = byId("fav-list");
+    const ids = (QZ.state.favourites || []).filter((id) => QZ.questionById(id));
+    byId("fav-quiz").disabled = ids.length === 0;
+    if (!ids.length) {
+      list.innerHTML = '<p class="hint">' + QZ.esc(QZ.t("noFavs")) + "</p>";
+      return;
+    }
+    list.innerHTML = ids
+      .map((id) => {
+        const question = QZ.questionById(id);
+        const text = QZ.pick(question);
+        return (
+          '<div class="rev">' +
+          '<p class="rev-sub">' + QZ.esc(QZ.label(QZ.bank.subjects, question.subject)) + " · " +
+          QZ.esc(QZ.label(QZ.bank.levels, question.level)) + "</p>" +
+          '<p class="rev-q">' + QZ.esc(text.q) + "</p>" +
+          '<p class="answer good"><span>' + QZ.esc(QZ.t("correctAnswer")) + ":</span> " +
+          QZ.esc(text.options[question.correct]) + "</p>" +
+          '<p class="why"><span>' + QZ.esc(QZ.t("explain")) + ":</span> " + QZ.esc(text.why) + "</p>" +
+          "</div>"
+        );
+      })
+      .join("");
+  }
+
+  // ------------------------------------------------------------ flashcards
+
+  let cards = [];
+  let cardAt = 0;
+
+  QZ.register("cards", { render: renderCards });
+
+  function buildCards() {
+    const pool = QZ.filterQuestions(QZ.state.lastSetup || {});
+    const source = pool.length ? pool : QZ.allQuestions();
+    cards = QZ.shuffle(source).slice(0, 30);
+    cardAt = 0;
+  }
+
+  function renderCards() {
+    if (!cards.length) buildCards();
+    const card = cards[cardAt];
+    if (!card) return;
+    const text = QZ.pick(card);
+    byId("cards-count").textContent = cardAt + 1 + " / " + cards.length;
+    byId("fc-tag").textContent =
+      QZ.label(QZ.bank.subjects, card.subject) + " · " + QZ.label(QZ.bank.levels, card.level);
+    byId("fc-q").textContent = text.q;
+    byId("fc-a").textContent = text.options[card.correct] + " — " + text.why;
+    byId("fc-a").hidden = true;
+    byId("flashcard").classList.remove("flipped");
+  }
+
+  function moveCard(step) {
+    if (!cards.length) return;
+    cardAt = (cardAt + step + cards.length) % cards.length;
+    renderCards();
+  }
+
+  // ------------------------------------------------------- weekly board row
+
+  function weeklyRows() {
+    const limit = Date.now() - 7 * 86400000;
+    return examOnly()
+      .filter((attempt) => new Date(attempt.at).getTime() >= limit)
+      .sort((a, b) => percentOf(b) - percentOf(a) || a.seconds - b.seconds)
+      .slice(0, 10);
+  }
+
+  function renderWeekly() {
+    const list = byId("weekly-list");
+    if (!list) return;
+    const rows = weeklyRows();
+    if (!rows.length) {
+      list.innerHTML = '<li class="empty">' + QZ.esc(QZ.t("noWeekly")) + "</li>";
+      return;
+    }
+    list.innerHTML = rows
+      .map((attempt, index) => {
+        return (
+          '<li class="board-row">' +
+          '<span class="rank' + (index < 3 ? " top" : "") + '">' + (index + 1) + "</span>" +
+          '<span class="board-main"><b>' + QZ.esc(QZ.label(QZ.bank.subjects, attempt.subject)) + "</b>" +
+          "<i>" + QZ.esc(QZ.fmtDate(attempt.at)) + "</i></span>" +
+          '<span class="board-score"><b>' + percentOf(attempt) + "%</b><i>" +
+          QZ.esc(QZ.t("scoreOf", { a: attempt.score, b: attempt.total })) + "</i></span>" +
+          "</li>"
+        );
+      })
+      .join("");
+  }
+
+  // --------------------------------------------------------- share the quiz
+
+  function shareQuiz() {
+    const link = location.origin + location.pathname;
+    const text = QZ.t("heroTitle") + " — Quizenza";
+    if (navigator.share) {
+      navigator.share({ title: "Quizenza", text: text, url: link }).catch(() => {});
+      return;
+    }
+    window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + link), "_blank");
+  }
+
   // ------------------------------------------------------------ scores view
 
   QZ.register("scores", { render: renderScores });
@@ -164,6 +274,7 @@
         );
       })
       .join("");
+    renderWeekly();
   }
 
   // --------------------------------------------------------- top bar tools
@@ -243,6 +354,20 @@
     byId("cert-go").addEventListener("click", makeCertificate);
     byId("share-btn").addEventListener("click", shareResult);
     byId("install-btn").addEventListener("click", () => QZ.install());
+    byId("share-quiz").addEventListener("click", shareQuiz);
+    byId("flashcard").addEventListener("click", () => {
+      const answer = byId("fc-a");
+      answer.hidden = !answer.hidden;
+      byId("flashcard").classList.toggle("flipped", !answer.hidden);
+      QZ.sound.tap();
+    });
+    byId("fc-next").addEventListener("click", () => moveCard(1));
+    byId("fc-prev").addEventListener("click", () => moveCard(-1));
+    byId("fav-quiz").addEventListener("click", () => {
+      const ids = QZ.state.favourites || [];
+      if (!ids.length) return;
+      QZ.startFrom(ids);
+    });
     byId("cert-sheet").addEventListener("click", (event) => {
       if (event.target === byId("cert-sheet")) closeCertificate();
     });

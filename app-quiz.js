@@ -148,7 +148,17 @@
 
   function startRun(chosen) {
     const config = Object.assign({}, chosen || QZ.state.lastSetup);
-    const pool = QZ.filterQuestions(config);
+    beginRound(config, QZ.filterQuestions(config));
+  }
+
+  // A round built from a fixed set of questions, such as the favourites.
+  QZ.startFrom = function (ids) {
+    const config = Object.assign({}, QZ.state.lastSetup, { count: "all" });
+    const pool = (ids || []).map((id) => QZ.questionById(id)).filter(Boolean);
+    beginRound(config, pool);
+  };
+
+  function beginRound(config, pool) {
     if (!pool.length) return;
     const count = config.count === "all" ? pool.length : Math.min(config.count, pool.length);
     const items = QZ.shuffle(pool)
@@ -208,6 +218,12 @@
     byId("score").textContent = scoreOf(round);
     byId("bar").style.width = (round.index / round.items.length) * 100 + "%";
     byId("question-text").textContent = text.q;
+
+    const star = byId("fav");
+    const saved = (QZ.state.favourites || []).indexOf(item.qid) !== -1;
+    star.dataset.qid = item.qid;
+    star.textContent = saved ? "★" : "☆";
+    star.classList.toggle("on", saved);
 
     byId("options").innerHTML = item.order
       .map((optionIndex, position) => {
@@ -329,6 +345,22 @@
         QZ.save();
         if (round.index >= round.items.length) finishRun();
         else drawQuestion();
+      });
+    }
+    const star = byId("fav");
+    if (star) {
+      star.addEventListener("click", () => {
+        const id = star.dataset.qid;
+        if (!id) return;
+        if (!Array.isArray(QZ.state.favourites)) QZ.state.favourites = [];
+        const list = QZ.state.favourites;
+        const at = list.indexOf(id);
+        if (at === -1) list.push(id);
+        else list.splice(at, 1);
+        QZ.save();
+        star.textContent = at === -1 ? "★" : "☆";
+        star.classList.toggle("on", at === -1);
+        QZ.sound.tap();
       });
     }
     const quit = byId("quit");

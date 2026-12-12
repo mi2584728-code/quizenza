@@ -9,7 +9,7 @@
 <link rel="icon" href="logo.svg">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#app">تخطَّ إلى المحتوى</a>
@@ -46,6 +46,7 @@
         <button class="btn wide" id="start-cta" type="button" data-t="start"></button>
       </div>
       <div class="row">
+        <button class="btn ghost small" id="share-quiz" type="button" data-t="shareQuiz"></button>
         <button class="btn ghost small" id="install-btn" type="button" data-t="install" hidden></button>
       </div>
       <p class="hint" data-t="heroHint"></p>
@@ -90,6 +91,7 @@
       <div class="qtop">
         <p class="topic" id="q-subject"></p>
         <p class="chip timer" id="timer" hidden><span data-t="time"></span> <b id="timer-val">0:40</b></p>
+        <button class="star" id="fav" type="button" aria-label="favourite">☆</button>
         <p class="chip score"><span data-t="score"></span> <b id="score">0</b></p>
       </div>
 
@@ -138,6 +140,36 @@
     </div>
   </section>
 
+  <section class="view" data-view="favourites" hidden>
+    <div class="card">
+      <p class="eyebrow" data-t="favEyebrow"></p>
+      <h2 data-t="favTitle"></h2>
+      <p class="hint" data-t="favLead"></p>
+      <div id="fav-list"></div>
+      <div class="row">
+        <button class="btn" id="fav-quiz" type="button" data-t="favQuiz"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" data-view="cards" hidden>
+    <div class="card">
+      <p class="eyebrow" data-t="cardsEyebrow"></p>
+      <h2 data-t="cardsTitle"></h2>
+      <p class="hint" id="cards-count"></p>
+      <button class="flashcard" id="flashcard" type="button">
+        <span class="fc-tag" id="fc-tag"></span>
+        <span class="fc-q" id="fc-q"></span>
+        <span class="fc-a" id="fc-a" hidden></span>
+        <span class="fc-hint" data-t="cardFlip"></span>
+      </button>
+      <div class="row">
+        <button class="btn ghost" id="fc-prev" type="button" data-t="prev"></button>
+        <button class="btn" id="fc-next" type="button" data-t="nextCard"></button>
+      </div>
+    </div>
+  </section>
+
   <section class="view" data-view="history" hidden>
     <div class="card">
       <p class="eyebrow" data-t="historyEyebrow"></p>
@@ -153,6 +185,8 @@
       <h2 data-t="scoresTitle"></h2>
       <p class="hint" data-t="scoresLead"></p>
       <ol class="board" id="scores-list"></ol>
+      <h3 class="board-sub" data-t="weeklyTitle"></h3>
+      <ol class="board" id="weekly-list"></ol>
     </div>
   </section>
 
@@ -175,11 +209,11 @@
   </div>
 </div>
 
-<script src="bank-fallback.js?v=7"></script>
-<script src="core.js?v=7"></script>
-<script src="sound.js?v=7"></script>
-<script src="pdf.js?v=7"></script>
-<script src="app-quiz.js?v=7"></script>
-<script src="app-more.js?v=7"></script>
+<script src="bank-fallback.js?v=8"></script>
+<script src="core.js?v=8"></script>
+<script src="sound.js?v=8"></script>
+<script src="pdf.js?v=8"></script>
+<script src="app-quiz.js?v=8"></script>
+<script src="app-more.js?v=8"></script>
 </body>
 </html>

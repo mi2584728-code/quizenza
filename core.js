@@ -193,6 +193,24 @@
       noHistory: "لا محاولات بعد.",
       install: "ثبّت التطبيق",
       offlineReady: "التطبيق يعمل بدون إنترنت بعد أول زيارة.",
+      shareQuiz: "شارك الاختبار",
+      navFavourites: "المفضلة",
+      navCards: "كروت المراجعة",
+      favEyebrow: "المفضلة",
+      favTitle: "أسئلتك المحفوظة",
+      favLead: "اضغط النجمة بجانب أي سؤال في الاختبار لتحفظه هنا.",
+      favQuiz: "اختبر المفضلة",
+      noFavs: "لا أسئلة محفوظة بعد.",
+      cardsEyebrow: "مراجعة سريعة",
+      cardsTitle: "كروت المراجعة",
+      cardFlip: "اضغط الكرت لرؤية الإجابة",
+      prev: "السابق",
+      nextCard: "التالي",
+      weeklyTitle: "هذا الأسبوع",
+      noWeekly: "لا نتائج هذا الأسبوع.",
+      favourite: "حفظ السؤال",
+      unfavourite: "إزالة من المفضلة",
+      linkCopied: "تم نسخ الرابط.",
       shareBtn: "شارك النتيجة على واتساب",
       shareText: "حصلت على {score} من {total} ({pct}%) في اختبار {subject} على Quizenza",
       pass: "ناجح",
@@ -301,6 +319,24 @@
       noHistory: "No attempts yet.",
       install: "Install app",
       offlineReady: "The app works offline after the first visit.",
+      shareQuiz: "Share the quiz",
+      navFavourites: "Favourites",
+      navCards: "Flashcards",
+      favEyebrow: "Favourites",
+      favTitle: "Your saved questions",
+      favLead: "Tap the star beside any question during a quiz to save it here.",
+      favQuiz: "Quiz my favourites",
+      noFavs: "No saved questions yet.",
+      cardsEyebrow: "Quick revision",
+      cardsTitle: "Flashcards",
+      cardFlip: "Tap the card to see the answer",
+      prev: "Previous",
+      nextCard: "Next",
+      weeklyTitle: "This week",
+      noWeekly: "No results this week.",
+      favourite: "Save question",
+      unfavourite: "Remove from favourites",
+      linkCopied: "Link copied.",
       shareBtn: "Share on WhatsApp",
       shareText: "I scored {score} of {total} ({pct}%) in the {subject} quiz on Quizenza",
       pass: "Passed",
@@ -377,7 +413,9 @@
       '<a href="#/home" data-nav="home">' + QZ.t("navHome") + "</a>" +
       '<a href="#/setup" data-nav="setup">' + QZ.t("navStart") + "</a>" +
       '<a href="#/scores" data-nav="scores">' + QZ.t("navScores") + "</a>" +
-      '<a href="#/history" data-nav="history">' + QZ.t("navHistory") + "</a>";
+      '<a href="#/history" data-nav="history">' + QZ.t("navHistory") + "</a>" +
+      '<a href="#/favourites" data-nav="favourites">' + QZ.t("navFavourites") + "</a>" +
+      '<a href="#/cards" data-nav="cards">' + QZ.t("navCards") + "</a>";
   }
   QZ.paint = paint;
 
