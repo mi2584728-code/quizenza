@@ -5,6 +5,9 @@
   const QZ = window.QZ;
   const byId = (id) => document.getElementById(id);
 
+  // Other parts of the app can listen for a finished round.
+  QZ.finished = QZ.finished || [];
+
   // Seconds a question gets, by level.
   const LIMIT = { easy: 40, medium: 55, hard: 70 };
 
@@ -156,6 +159,11 @@
     const config = Object.assign({}, QZ.state.lastSetup, { count: "all" });
     const pool = (ids || []).map((id) => QZ.questionById(id)).filter(Boolean);
     beginRound(config, pool);
+  };
+
+  // Start a round from the saved setup (used by the teacher join code).
+  QZ.startSetup = function () {
+    startRun();
   };
 
   function beginRound(config, pool) {
@@ -414,6 +422,13 @@
     QZ.state.session = null;
     QZ.lastResult = attempt;
     QZ.save();
+    QZ.finished.forEach((fn) => {
+      try {
+        fn(attempt);
+      } catch (error) {
+        // a listener must never break the result screen
+      }
+    });
     QZ.sound.finish();
     QZ.go("result");
   }

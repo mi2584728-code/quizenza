@@ -9,7 +9,7 @@
 <link rel="icon" href="logo.svg">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <a class="skip" href="#app">تخطَّ إلى المحتوى</a>
@@ -179,6 +179,76 @@
     </div>
   </section>
 
+
+  <section class="view" data-view="teacher" hidden>
+    <div class="card">
+      <p class="eyebrow" data-t="teacherEyebrow"></p>
+      <h2 data-t="teacherTitle"></h2>
+      <p class="hint" data-t="teacherLead"></p>
+      <p class="hint" id="teacher-setup"></p>
+      <div class="row">
+        <button class="btn" id="new-session" type="button" data-t="newSession"></button>
+        <button class="btn ghost" id="change-setup" type="button" data-t="change"></button>
+      </div>
+      <p class="code-note" id="session-made" hidden></p>
+    </div>
+
+    <div class="card">
+      <h3 data-t="joinTitle"></h3>
+      <p class="hint" data-t="joinLead"></p>
+      <div class="join-row">
+        <input class="input code" id="join-code" type="text" maxlength="6" placeholder="ABC123" autocapitalize="characters" autocomplete="off" aria-label="code">
+        <input class="input" id="join-name" type="text" maxlength="30" autocomplete="name" data-t-ph="joinName">
+      </div>
+      <div class="row">
+        <button class="btn" id="join-go" type="button" data-t="joinGo"></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 data-t="sessionsTitle"></h3>
+      <div id="session-list"></div>
+    </div>
+
+    <div class="card">
+      <h3 data-t="myQuestions"></h3>
+      <div id="custom-list"></div>
+      <details class="add-q">
+        <summary data-t="addQuestion"></summary>
+        <div class="qform">
+          <label><span data-t="grade"></span><select class="input" id="q-grade"></select></label>
+          <label><span data-t="subject"></span><select class="input" id="q-subject"></select></label>
+          <label><span data-t="level"></span><select class="input" id="q-level"></select></label>
+          <label class="full"><span data-t="qTextAr"></span><input class="input" id="q-ar" type="text"></label>
+          <label class="full"><span data-t="qTextEn"></span><input class="input" id="q-en" type="text"></label>
+          <label><span data-t="opt1"></span><input class="input" id="o-ar-0" type="text"></label>
+          <label><span data-t="opt2"></span><input class="input" id="o-ar-1" type="text"></label>
+          <label><span data-t="opt3"></span><input class="input" id="o-ar-2" type="text"></label>
+          <label><span data-t="opt4"></span><input class="input" id="o-ar-3" type="text"></label>
+          <label><span data-t="correctAnswer"></span><select class="input" id="q-correct"><option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option></select></label>
+          <label class="full"><span data-t="explain"></span><input class="input" id="why-ar" type="text"></label>
+          <label class="full"><span data-t="qOptionsEn"></span><input class="input" id="o-en" type="text" placeholder="a, b, c, d"></label>
+        </div>
+        <div class="row">
+          <button class="btn" id="add-question" type="button" data-t="save"></button>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h3 data-t="weeklyReport"></h3>
+      <div id="report-box"></div>
+    </div>
+  </section>
+
+  <section class="view board-view" data-view="board" hidden>
+    <div class="board-head">
+      <h2 id="board-title"></h2>
+      <button class="btn ghost small" id="board-close" type="button" data-t="close"></button>
+    </div>
+    <ol class="board big" id="board-list"></ol>
+  </section>
+
   <section class="view" data-view="scores" hidden>
     <div class="card">
       <p class="eyebrow" data-t="scoresEyebrow"></p>
@@ -209,11 +279,12 @@
   </div>
 </div>
 
-<script src="bank-fallback.js?v=8"></script>
-<script src="core.js?v=8"></script>
-<script src="sound.js?v=8"></script>
-<script src="pdf.js?v=8"></script>
-<script src="app-quiz.js?v=8"></script>
-<script src="app-more.js?v=8"></script>
+<script src="bank-fallback.js?v=10"></script>
+<script src="core.js?v=10"></script>
+<script src="sound.js?v=10"></script>
+<script src="pdf.js?v=10"></script>
+<script src="app-quiz.js?v=10"></script>
+<script src="app-more.js?v=10"></script>
+<script src="app-teacher.js?v=10"></script>
 </body>
 </html>
